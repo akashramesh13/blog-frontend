@@ -35,6 +35,88 @@
     min-height: 50vh;
   }
 
+  /* ---------------- MODERATION BANNER ---------------- */
+  &__moderation-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    margin-bottom: 2rem;
+    border: 1px solid $border;
+    background: $surface;
+    font-family: var(--apple-text);
+
+    &.status-pending {
+      background: rgba(255, 159, 10, 0.08);
+      border-color: rgba(255, 159, 10, 0.3);
+    }
+
+    &.status-rejected {
+      background: rgba(255, 59, 48, 0.08);
+      border-color: rgba(255, 59, 48, 0.28);
+    }
+  }
+
+  &__moderation-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    strong {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: $text;
+    }
+
+    span {
+      font-size: 13px;
+      color: $text-secondary;
+    }
+  }
+
+  &__moderation-actions {
+    display: flex;
+    gap: 8px;
+
+    .mod-btn {
+      font-family: var(--apple-text);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 980px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      &.approve {
+        background: $accent;
+        color: #ffffff;
+
+        &:hover:not(:disabled) {
+          background: $accent-secondary;
+        }
+      }
+
+      &.reject {
+        background: transparent;
+        border-color: $border;
+        color: #ff3b30;
+
+        &:hover:not(:disabled) {
+          background: rgba(255, 59, 48, 0.08);
+        }
+      }
+    }
+  }
+
   /* ---------------- HEADER ---------------- */
   &__header {
     width: 100%;
@@ -47,7 +129,7 @@
   }
 
   &__category {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
@@ -104,7 +186,7 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13px;
     color: $text-secondary;
     letter-spacing: -0.01em;
@@ -136,7 +218,7 @@
     align-items: center;
     gap: 5px;
     color: $text-muted;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 12.5px;
     font-weight: 400;
     padding: 3px 8px;
@@ -255,7 +337,7 @@
     padding: 8px 12px;
     border: none;
     background: transparent;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13px;
     font-weight: 500;
     color: $text;
@@ -489,7 +571,7 @@
     }
 
     &-title {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      font-family: var(--apple-display);
       font-size: 1.35rem;
       font-weight: 600;
       letter-spacing: -0.015em;
@@ -536,7 +618,7 @@
     }
 
     &__category {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-family: var(--apple-text);
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.08em;
@@ -545,13 +627,13 @@
     }
 
     &__date {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-family: var(--apple-text);
       font-size: 12px;
       color: $text-muted;
     }
 
     &__title {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+      font-family: var(--apple-display);
       font-size: 16.5px;
       font-weight: 600;
       color: $text;
@@ -561,7 +643,7 @@
     }
 
     &__subtitle {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-family: var(--apple-text);
       font-size: 13.5px;
       color: $text-secondary;
       line-height: 1.45;
@@ -579,7 +661,7 @@
       align-items: center;
       margin-top: auto;
       padding-top: 0.5rem;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-family: var(--apple-text);
       font-size: 12px;
       color: $text-muted;
     }
@@ -617,7 +699,7 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 14px;
     font-weight: 500;
     color: $accent;

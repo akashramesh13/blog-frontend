@@ -18,7 +18,7 @@
     align-items: center;
 
     label {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-family: var(--apple-text);
       font-size: 14px;
       font-weight: 600;
       color: $text;
@@ -29,7 +29,7 @@
       border: 1px solid $border;
       color: $text;
       cursor: pointer;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-family: var(--apple-text);
       font-size: 13px;
       font-weight: 500;
       padding: 5px 14px;
@@ -49,7 +49,7 @@
   }
 
   select {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid $border;
@@ -66,7 +66,7 @@
   }
 
   .new-category-input {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid $border;
@@ -78,6 +78,90 @@
     &:focus {
       border-color: $accent;
       box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+    }
+  }
+}
+
+.admission-gate-card {
+  max-width: 520px;
+  margin: 4rem auto;
+  padding: 2.5rem 2rem;
+  border-radius: 18px;
+  background: $bg-card;
+  border: 1px solid $border;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+
+  &__badge {
+    display: inline-block;
+    font-family: var(--apple-text);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #b25e09;
+    background: rgba(255, 159, 10, 0.12);
+    border: 1px solid rgba(255, 159, 10, 0.28);
+    padding: 4px 12px;
+    border-radius: 980px;
+    margin-bottom: 1rem;
+
+    [data-theme="dark"] & {
+      color: #ffb340;
+    }
+  }
+
+  h1 {
+    font-family: var(--apple-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: $text;
+    margin: 0 0 0.75rem;
+  }
+
+  p {
+    font-family: var(--apple-text);
+    font-size: 15px;
+    line-height: 1.55;
+    color: $text-secondary;
+    margin: 0 0 1.75rem;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  &__btn {
+    padding: 9px 20px;
+    border-radius: 980px;
+    font-family: var(--apple-text);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.15s ease;
+
+    &.secondary {
+      background: $surface;
+      color: $text;
+      border: 1px solid $border;
+
+      &:hover {
+        background: $surface2;
+      }
+    }
+
+    &.primary {
+      background: $accent;
+      color: #ffffff;
+      border: 1px solid transparent;
+
+      &:hover {
+        background: $accent-secondary;
+      }
     }
   }
 }

@@ -29,6 +29,7 @@ export interface IPost {
   owner: boolean;
   likesCount?: number;
   isLiked?: boolean;
+  status?: "PENDING" | "APPROVED" | "REJECTED" | string;
 }
 
 export interface ICategory {

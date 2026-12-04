@@ -69,12 +69,12 @@ export const fetchPost = (postId: string) => async (dispatch: Dispatch) => {
   try {
     const { data } = await axios.get(`/posts/${postId}`);
     dispatch({ type: FETCH_POST_SUCCESS, payload: data });
-  } catch (error) {
+  } catch (error: any) {
     console.log(error);
 
     dispatch({
       type: FETCH_POST_FAILURE,
-      payload: "Error fetching post",
+      payload: error?.response?.data?.error || "Error fetching post",
     });
   }
 };
@@ -83,14 +83,14 @@ export const deletePost = (postId: string) => async (dispatch: Dispatch) => {
   dispatch({ type: FETCH_POST_REQUEST });
 
   try {
-    const { data } = await axios.delete(`/posts/${postId}`);
-    dispatch({ type: FETCH_POST_SUCCESS, payload: data });
-  } catch (error) {
+    await axios.delete(`/posts/${postId}`);
+    dispatch({ type: CLEAR_CURRENT_POST });
+  } catch (error: any) {
     console.log(error);
 
     dispatch({
       type: FETCH_POST_FAILURE,
-      payload: "Error fetching post",
+      payload: error?.response?.data?.error || "Error deleting post",
     });
     throw error;
   }
@@ -122,6 +122,7 @@ export const savePost =
         : await axios.post("/posts", post);
 
       dispatch({ type: SAVE_POST_SUCCESS, payload: data });
+      return data;
     } catch (error) {
       console.log(error);
 

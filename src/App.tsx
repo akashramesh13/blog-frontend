@@ -13,6 +13,7 @@ import PrivateRoute from './components/PrivateRoute/PrivateRoute';
 import Profile from './components/Profile/Profile';
 import About from './components/About/About';
 import Essays from './components/Essays/Essays';
+import AdminDashboard from './components/AdminDashboard/AdminDashboard';
 import "./App.scss";
 
 const App: React.FC = () => {
@@ -58,6 +59,7 @@ const App: React.FC = () => {
         <Route path="/post/view/:id" component={PostViewer} />
         <PrivateRoute path="/post/new" component={PostEditorPage} />
         <PrivateRoute path="/post/edit/:id" component={PostEditorPage} />
+        <PrivateRoute path="/admin" component={AdminDashboard} requireAdmin />
         <PrivateRoute path="/profile/:profileId" component={Profile} />
         <PrivateRoute path="/profile" component={Profile} />
         <Redirect to="/" />

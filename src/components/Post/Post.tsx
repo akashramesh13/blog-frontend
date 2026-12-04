@@ -41,9 +41,10 @@ const getReadTime = (content: any) => {
 interface PostProps {
   post: IPost;
   handleOnPostClick: (post: IPost) => void;
+  showStatus?: boolean;
 }
 
-const Post: React.FC<PostProps> = ({ post, handleOnPostClick }) => {
+const Post: React.FC<PostProps> = ({ post, handleOnPostClick, showStatus = false }) => {
   const preview = post.subtitle || getPreview(post.content);
   const dispatch = useDispatch<any>();
   const { userInfo } = useSelector((state: any) => state.auth);
@@ -86,11 +87,18 @@ const Post: React.FC<PostProps> = ({ post, handleOnPostClick }) => {
   return (
     <article className="editorial-row" onClick={() => handleOnPostClick(post)}>
       <div className="editorial-row__header">
-        {post.category ? (
-          <span className="editorial-row__category">
-            {post.category.name}
-          </span>
-        ) : <span />}
+        <div className="editorial-row__header-left">
+          {post.category ? (
+            <span className="editorial-row__category">
+              {post.category.name}
+            </span>
+          ) : null}
+          {showStatus && post.status && post.status !== "APPROVED" && (
+            <span className={`editorial-row__status-badge status-${post.status.toLowerCase()}`}>
+              {post.status === "PENDING" ? "Pending Review" : "Not Approved"}
+            </span>
+          )}
+        </div>
         <span className="editorial-row__date">
           {formatDate(post.createdAt)}
         </span>

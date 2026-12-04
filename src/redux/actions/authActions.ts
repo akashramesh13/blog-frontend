@@ -58,11 +58,15 @@ export const register =
         dispatch({ type: REGISTER_SUCCESS });
 
         return true;
-      } catch (error) {
+      } catch (error: any) {
         console.error("Registration failed", error);
+        const backendMsg =
+          typeof error?.response?.data === "string"
+            ? error.response.data
+            : error?.response?.data?.error;
         dispatch({
           type: REGISTER_FAILURE,
-          payload: "Registration failed!",
+          payload: backendMsg || "Registration failed!",
         });
         return false;
       }

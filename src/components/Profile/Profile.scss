@@ -36,7 +36,7 @@
     border: 1px solid $border;
     padding: 5px 14px;
     border-radius: 980px;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 12px;
     font-weight: 500;
     cursor: pointer;
@@ -72,7 +72,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  font-family: var(--apple-display);
   font-size: 2.2rem;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -87,7 +87,7 @@
   margin-bottom: 0.5rem;
   
   input {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    font-family: var(--apple-display);
     font-size: 1.5rem;
     font-weight: 600;
     padding: 6px 14px;
@@ -107,7 +107,7 @@
   button {
     padding: 6px 14px;
     border-radius: 980px;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -181,7 +181,7 @@
   font-size: 1.4rem;
   font-weight: 700;
   color: $text;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  font-family: var(--apple-display);
   letter-spacing: -0.01em;
 }
 
@@ -201,7 +201,7 @@
   margin-bottom: 1rem;
   
   h2 {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    font-family: var(--apple-display);
     font-size: 1.3rem;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -214,7 +214,7 @@
   border: 1px solid $border;
   padding: 5px 14px;
   border-radius: 980px;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
@@ -269,7 +269,7 @@
   button {
     padding: 6px 16px;
     border-radius: 980px;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13px;
     font-weight: 500;
     cursor: pointer;
@@ -342,4 +342,78 @@
   font-size: 15px;
   color: $text;
   font-weight: 500;
+}
+
+.profile__tabs {
+  display: flex;
+  gap: 1.75rem;
+  border-bottom: 1px solid $border;
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+.profile__tab {
+  font-family: var(--apple-text);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 2px;
+  font-size: 16px;
+  font-weight: 400;
+  color: $text-secondary;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    color: $text;
+  }
+
+  &.active {
+    color: $text;
+    font-weight: 600;
+    border-bottom-color: $accent;
+  }
+}
+
+.profile__account-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+
+  .status-pill {
+    font-family: var(--apple-text);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 11px;
+    border-radius: 980px;
+
+    &.admin {
+      color: $accent;
+      background: rgba(0, 113, 227, 0.1);
+    }
+
+    &.admitted {
+      color: #1f7a3d;
+      background: rgba(52, 199, 89, 0.14);
+      [data-theme="dark"] & {
+        color: #30d158;
+      }
+    }
+
+    &.pending {
+      color: #b25e09;
+      background: rgba(255, 159, 10, 0.14);
+      [data-theme="dark"] & {
+        color: #ffb340;
+      }
+    }
+  }
+
+  .status-note {
+    font-size: 13px;
+    color: $text-secondary;
+  }
 }

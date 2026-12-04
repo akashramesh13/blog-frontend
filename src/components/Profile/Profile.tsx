@@ -148,25 +148,44 @@ const Profile: React.FC = () => {
             </h1>
           )}
           <p className="profile__subtitle">@{username}</p>
+          {isOwnProfile && userInfo && (
+            <div className="profile__account-status">
+              {userInfo.role === "ADMIN" ? (
+                <span className="status-pill admin">Administrator</span>
+              ) : userInfo.admitted ? (
+                <span className="status-pill admitted">Admitted Writer</span>
+              ) : (
+                <>
+                  <span className="status-pill pending">Pending Admission</span>
+                  <span className="status-note">
+                    An administrator will admit your account before you can submit posts.
+                  </span>
+                </>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="profile__tabs" style={{ display: 'flex', gap: '2rem', borderBottom: '1px solid #eee', marginBottom: '2rem' }}>
-        <button 
+      <div className="profile__tabs">
+        <button
+          type="button"
+          className={`profile__tab ${activeTab === "about" ? "active" : ""}`}
           onClick={() => setActiveTab("about")}
-          style={{ background: 'none', border: 'none', borderBottom: activeTab === "about" ? '2px solid #333' : '2px solid transparent', padding: '10px 0', fontSize: '1.1rem', cursor: 'pointer', fontWeight: activeTab === "about" ? 600 : 400 }}
         >
           About Me
         </button>
-        <button 
+        <button
+          type="button"
+          className={`profile__tab ${activeTab === "posts" ? "active" : ""}`}
           onClick={() => setActiveTab("posts")}
-          style={{ background: 'none', border: 'none', borderBottom: activeTab === "posts" ? '2px solid #333' : '2px solid transparent', padding: '10px 0', fontSize: '1.1rem', cursor: 'pointer', fontWeight: activeTab === "posts" ? 600 : 400 }}
         >
           Posts
         </button>
-        <button 
+        <button
+          type="button"
+          className={`profile__tab ${activeTab === "liked" ? "active" : ""}`}
           onClick={() => setActiveTab("liked")}
-          style={{ background: 'none', border: 'none', borderBottom: activeTab === "liked" ? '2px solid #333' : '2px solid transparent', padding: '10px 0', fontSize: '1.1rem', cursor: 'pointer', fontWeight: activeTab === "liked" ? 600 : 400 }}
         >
           Liked Posts
         </button>
@@ -205,7 +224,14 @@ const Profile: React.FC = () => {
           <div className="profile__posts">
             {loadingPosts ? <Loading /> : (
               userPosts.length > 0 ? (
-                userPosts.map(post => <Post key={post.id} post={post} handleOnPostClick={(p) => history.push(`/post/view/${p.id}`)} />)
+                userPosts.map(post => (
+                  <Post
+                    key={post.id}
+                    post={post}
+                    showStatus={isOwnProfile || userInfo?.role === "ADMIN"}
+                    handleOnPostClick={(p) => history.push(`/post/view/${p.id}`)}
+                  />
+                ))
               ) : (
                 <p>No posts published yet.</p>
               )

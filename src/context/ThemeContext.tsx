@@ -91,6 +91,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     applyTheme(theme);
     document.documentElement.setAttribute("data-theme", resolvedTheme);
     updateFavicon(resolvedTheme);
+
+    let metaThemeColor = document.querySelector("meta[name='theme-color']") as HTMLMetaElement | null;
+    if (!metaThemeColor) {
+      metaThemeColor = document.createElement("meta");
+      metaThemeColor.name = "theme-color";
+      document.head.appendChild(metaThemeColor);
+    }
+    metaThemeColor.content = resolvedTheme === "dark" ? "#000000" : "#ffffff";
   }, [resolvedTheme]);
 
   const setThemeMode = (mode: ThemeMode) => {

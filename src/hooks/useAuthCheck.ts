@@ -27,24 +27,36 @@ export const useAuthCheck = () => {
 
     const checkAuth = async () => {
       if (userInfo) {
-        console.log("Checking auth status...");
         try {
           const response = await axios.get("/profile/check");
-          console.log("Auth check successful:", response.status);
+          const freshUser = response.data;
+          if (freshUser && freshUser.id) {
+            const hasChanged =
+              freshUser.role !== userInfo.role ||
+              freshUser.admitted !== userInfo.admitted ||
+              freshUser.username !== userInfo.username ||
+              freshUser.avatar !== userInfo.avatar ||
+              freshUser.profileTitle !== userInfo.profileTitle;
+
+            if (hasChanged) {
+              const merged = { ...userInfo, ...freshUser };
+              localStorage.setItem("userInfo", JSON.stringify(merged));
+              dispatch({
+                type: LOGIN_SUCCESS,
+                payload: merged,
+              });
+            }
+          }
         } catch (error: any) {
-          console.log("Auth check failed:", error.response?.status);
           if (
             error.response &&
             (error.response.status === 401 || error.response.status === 403)
           ) {
-            console.log("Session expired, logging out");
             localStorage.clear();
             sessionStorage.clear();
             dispatch({ type: LOGOUT });
           }
         }
-      } else {
-        console.log("No user info, skipping auth check");
       }
     };
 

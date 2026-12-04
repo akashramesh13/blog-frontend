@@ -71,7 +71,7 @@
     margin: 0;
     flex: 1;
     font-size: 2.2rem;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    font-family: var(--apple-display);
     font-weight: 700;
     letter-spacing: -0.015em;
     color: $text;
@@ -81,7 +81,7 @@
 /* ---------------- TITLE ---------------- */
 
 .editor-container__editor-title {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  font-family: var(--apple-display);
   font-size: 2.2rem;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -118,7 +118,7 @@
 /* ---------------- SUBTITLE ---------------- */
 
 .editor-container__editor-subtitle {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 1.15rem;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -142,7 +142,7 @@
 }
 
 .editor-container__editor-subtitle-display {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 1.15rem;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -168,7 +168,7 @@
 input[type="file"] {
   margin: 1rem 0 1.2rem;
   font-size: 13px;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
 }
 
 /* ---------------- QUILL TOOLBAR (Apple Bar) ---------------- */
@@ -202,7 +202,7 @@ input[type="file"] {
 
 .ql-toolbar .ql-picker-label {
   color: $text-secondary;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
 }
 
 .ql-toolbar button:hover .ql-stroke,
@@ -290,7 +290,7 @@ input[type="file"] {
 /* ---------------- EDITOR CONTENT ---------------- */
 
 .ql-editor {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 16px;
   line-height: 1.6;
   letter-spacing: -0.015em;
@@ -311,7 +311,7 @@ input[type="file"] {
 .ql-editor h1,
 .ql-editor h2,
 .ql-editor h3 {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  font-family: var(--apple-display);
   margin: 1.4rem 0 0.5rem;
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -363,7 +363,7 @@ input[type="file"] {
 }
 
 .save-button, .discard-button {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   padding: 7px 18px;
   border-radius: 980px;
   font-size: 13.5px;
@@ -402,7 +402,7 @@ input[type="file"] {
 .image-upload {
   display: inline-block;
   margin: 1rem 0 1.2rem;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 14px;
   color: $accent;
   cursor: pointer;
@@ -423,7 +423,7 @@ input[type="file"] {
 }
 
 select {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 14px;
   padding: 8px 12px;
   border-radius: 8px;

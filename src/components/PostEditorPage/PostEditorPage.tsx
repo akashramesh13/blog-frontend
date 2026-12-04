@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useHistory, useParams } from "react-router-dom";
+import { Link, useHistory, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/reducers";
 import {
@@ -159,9 +159,16 @@ const PostEditorPage: React.FC = () => {
 
     setIsSaving(true);
     try {
-      await dispatch(savePost(newPost as IPost, id ?? undefined));
-      setToast({ message: "Post saved successfully!", type: "success" });
-      setTimeout(() => history.push(id ? `/post/view/${id}` : "/"), 1000);
+      const savedPost: any = await dispatch(savePost(newPost as IPost, id ?? undefined));
+      const isAdmin = userInfo?.role === "ADMIN";
+      setToast({
+        message: isAdmin
+          ? "Story published successfully!"
+          : "Story submitted! An admin will review and approve it.",
+        type: "success",
+      });
+      const targetId = savedPost?.id || id;
+      setTimeout(() => history.push(targetId ? `/post/view/${targetId}` : "/"), 1100);
     } catch (error: any) {
       setToast({
         message: error?.response?.data?.error || "Failed to save post. Please ensure all fields are filled.",
@@ -179,6 +186,31 @@ const PostEditorPage: React.FC = () => {
     }
   };
 
+  const isAdmin = userInfo?.role === "ADMIN";
+  const canWrite = isAdmin || userInfo?.admitted === true;
+
+  if (!canWrite) {
+    return (
+      <div className="post-editor-page">
+        <div className="admission-gate-card">
+          <span className="admission-gate-card__badge">Pending Admission</span>
+          <h1>Account Awaiting Approval</h1>
+          <p>
+            New accounts must be admitted by an administrator before you can write or submit stories for review.
+          </p>
+          <div className="admission-gate-card__actions">
+            <Link to="/" className="admission-gate-card__btn secondary">
+              Browse Stories
+            </Link>
+            <Link to="/profile" className="admission-gate-card__btn primary">
+              View Profile
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if ((loading && post?.id !== id) || isSaving) return <Loading />;
 
   const isOwner = post?.owner || (post?.user && userInfo && post.user.id === userInfo.id);
@@ -193,8 +225,9 @@ const PostEditorPage: React.FC = () => {
         setTitle={setTitle}
         subtitle={subtitle}
         setSubtitle={setSubtitle}
-        readOnly={!!id && !isOwner}
+        readOnly={!!id && !isOwner && !isAdmin}
         isEditing={!!id}
+        submitLabel={isAdmin ? (id ? "Update" : "Publish") : (id ? "Resubmit" : "Submit for Review")}
         coverImage={coverImage}
         setCoverImage={setCoverImage}
       />

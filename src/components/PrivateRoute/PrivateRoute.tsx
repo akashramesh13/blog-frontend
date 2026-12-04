@@ -8,23 +8,32 @@ interface PrivateRouteProps {
   component: React.ComponentType<Record<string, unknown>>;
   path: string;
   exact?: boolean;
+  requireAdmin?: boolean;
 }
 
-const PrivateRoute: React.FC<PrivateRouteProps> = ({ component: Component, ...rest }) => {
+const PrivateRoute: React.FC<PrivateRouteProps> = ({
+  component: Component,
+  requireAdmin = false,
+  ...rest
+}) => {
   const { userInfo } = useSelector((state: RootState) => state.auth);
 
   return (
     <Route
       {...rest}
-      render={(props) =>
-        userInfo ? (
+      render={(props) => {
+        if (!userInfo) {
+          return <Redirect to="/login" />;
+        }
+        if (requireAdmin && userInfo.role !== "ADMIN") {
+          return <Redirect to="/" />;
+        }
+        return (
           <Layout>
             <Component {...props} />
           </Layout>
-        ) : (
-          <Redirect to="/login" />
-        )
-      }
+        );
+      }}
     />
   );
 };

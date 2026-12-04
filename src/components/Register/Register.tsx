@@ -109,7 +109,7 @@ const Register: React.FC = () => {
         setRegistrationSuccess(true);
         setTimeout(() => {
           history.push({ pathname: "/login", state: { from } });
-        }, 2000);
+        }, 2800);
       }
     }
   };
@@ -132,7 +132,7 @@ const Register: React.FC = () => {
 
         {registrationSuccess && (
           <p className="success">
-            Registration successful! Redirecting to login...
+            Account created! An admin will admit your account before you can write. Redirecting to sign in...
           </p>
         )}
         <form onSubmit={handleSubmit}>

@@ -13,6 +13,7 @@ import ReactQuill from "react-quill";
 import { formatDate } from "../../utils/formatDate";
 import axios from "../../helpers/axios";
 import { IPost } from "../../types/postsTypes";
+import toast from "react-hot-toast";
 
 type AppDispatch = ThunkDispatch<RootState, void, AnyAction>;
 
@@ -181,8 +182,29 @@ const PostViewer: React.FC = () => {
   const [showLoginMsg, setShowLoginMsg] = useState(false);
 
   const handleDeleteConfirm = async () => {
-    await dispatch(deletePost(id));
+    if (isAdmin && !isOwner) {
+      await axios.delete(`/admin/posts/${id}`);
+    } else {
+      await dispatch(deletePost(id));
+    }
+    toast.success("Story deleted");
     history.push("/");
+  };
+
+  const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+
+  const handleModerateStatus = async (action: "approve" | "reject") => {
+    if (!id) return;
+    setIsUpdatingStatus(true);
+    try {
+      await axios.put(`/admin/posts/${id}/${action}`);
+      await dispatch(fetchPost(id));
+      toast.success(action === "approve" ? "Story approved and published!" : "Story rejected.");
+    } catch (err: any) {
+      toast.error(err?.response?.data?.error || "Failed to update story status");
+    } finally {
+      setIsUpdatingStatus(false);
+    }
   };
 
   // Sync state when post changes
@@ -235,7 +257,9 @@ const PostViewer: React.FC = () => {
   }
 
   const { words, readTime } = getReadStats(post?.content);
+  const isAdmin = userInfo?.role === "ADMIN";
   const isOwner = post?.owner || (post?.user && userInfo && post.user.id === userInfo.id);
+  const canManagePost = isOwner || isAdmin;
 
   return (
     <article
@@ -259,6 +283,43 @@ const PostViewer: React.FC = () => {
         </div>
       ) : post ? (
         <>
+          {post.status && post.status !== "APPROVED" && (
+            <div className={`post-view__moderation-banner status-${post.status.toLowerCase()}`}>
+              <div className="post-view__moderation-copy">
+                <strong>
+                  {post.status === "PENDING" ? "Pending Admin Review" : "Not Approved"}
+                </strong>
+                <span>
+                  {post.status === "PENDING"
+                    ? "This story is currently hidden from public readers until approved by an admin."
+                    : "This story was rejected and is not visible on the public blog."}
+                </span>
+              </div>
+              {isAdmin && (
+                <div className="post-view__moderation-actions">
+                  <button
+                    type="button"
+                    className="mod-btn approve"
+                    disabled={isUpdatingStatus}
+                    onClick={() => handleModerateStatus("approve")}
+                  >
+                    Approve &amp; Publish
+                  </button>
+                  {post.status !== "REJECTED" && (
+                    <button
+                      type="button"
+                      className="mod-btn reject"
+                      disabled={isUpdatingStatus}
+                      onClick={() => handleModerateStatus("reject")}
+                    >
+                      Reject
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+
           {/* EDITORIAL HEADER (Centered, max-width ~820px) */}
           <header className="post-view__header">
             {post.category && (
@@ -332,8 +393,8 @@ const PostViewer: React.FC = () => {
                 </div>
               </div>
 
-              {/* Author Options ••• Menu (Apple Style, replaces generic edit/delete pills) */}
-              {isOwner && (
+              {/* Author / Admin Options ••• Menu */}
+              {canManagePost && (
                 <div className="post-view__actions-menu" ref={menuRef}>
                   <button
                     type="button"
@@ -351,21 +412,23 @@ const PostViewer: React.FC = () => {
 
                   {isMenuOpen && (
                     <div className="post-view__dropdown" role="menu">
-                      <button
-                        type="button"
-                        className="post-view__dropdown-item"
-                        onClick={() => {
-                          setIsMenuOpen(false);
-                          history.push(`/post/edit/${id}`);
-                        }}
-                        role="menuitem"
-                      >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-                          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-                        </svg>
-                        <span>Edit Story</span>
-                      </button>
+                      {canManagePost && (
+                        <button
+                          type="button"
+                          className="post-view__dropdown-item"
+                          onClick={() => {
+                            setIsMenuOpen(false);
+                            history.push(`/post/edit/${id}`);
+                          }}
+                          role="menuitem"
+                        >
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                          </svg>
+                          <span>Edit Story</span>
+                        </button>
+                      )}
                       <button
                         type="button"
                         className="post-view__dropdown-item destructive"

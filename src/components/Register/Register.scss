@@ -35,7 +35,7 @@
   padding: 4px 14px;
   border-radius: 980px;
   background: rgba(0, 113, 227, 0.08);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 12px;
   font-weight: 600;
   color: $accent;
@@ -51,7 +51,7 @@
 /* ---------------- TITLE & SUBTITLE ---------------- */
 
 .register-card h1 {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  font-family: var(--apple-display);
   font-size: 26px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -62,7 +62,7 @@
 }
 
 .auth-subtitle {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 14px;
   color: $text-secondary;
   text-align: center;
@@ -85,8 +85,8 @@
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
   [data-theme="dark"] & {
-    background: #1C1C1E;
-    border-color: #38383A;
+    background: #2C2C2E;
+    border-color: rgba(84, 84, 88, 0.65);
   }
 
   &:hover {
@@ -100,8 +100,8 @@
     box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
 
     [data-theme="dark"] & {
-      background: #1C1C1E;
-      box-shadow: 0 0 0 4px rgba(41, 151, 255, 0.15);
+      background: #2C2C2E;
+      box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.2);
     }
   }
 
@@ -132,7 +132,7 @@
     width: 100%;
     height: 100%;
     padding: 22px 16px 6px 16px;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 16px;
     letter-spacing: -0.015em;
     color: $text;
@@ -154,7 +154,7 @@
     top: 50%;
     transform: translateY(-50%) scale(1);
     transform-origin: top left;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 16px;
     font-weight: 400;
     letter-spacing: -0.01em;
@@ -206,7 +206,7 @@
 /* ---------------- VALIDATION ---------------- */
 
 .validation-message {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 12px;
   margin-top: 4px;
   margin-bottom: 0.5rem;
@@ -231,7 +231,7 @@
   background: $accent;
   border: 1px solid transparent;
   padding: 11px 20px;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -290,7 +290,7 @@
   }
 
   .apple-error-text {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13px;
     font-weight: 500;
     color: #78350F;
@@ -328,7 +328,7 @@
 
 .error,
 .success {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 13px;
   margin-bottom: 1.25rem;
   padding: 10px 14px;
@@ -356,7 +356,7 @@
   justify-content: center;
   gap: 7px;
   margin-top: 1.5rem;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 12px;
   color: $text-muted;
   letter-spacing: -0.01em;
@@ -375,7 +375,7 @@
 }
 
 .auth-footer-text {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 13px;
   color: $text-secondary;
   margin: 0;

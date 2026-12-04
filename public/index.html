@@ -2,6 +2,11 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script>
+      if (/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+        document.documentElement.classList.add('platform-apple');
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Primary UI: Inter (SF Pro web equivalent) — all weights for Apple-style type scale -->

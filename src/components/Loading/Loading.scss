@@ -47,7 +47,7 @@
 
 /* ── Label ── */
 .loading-text {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;

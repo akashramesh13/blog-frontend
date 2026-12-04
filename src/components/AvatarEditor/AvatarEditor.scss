@@ -32,7 +32,7 @@
   h2 {
     margin: 0;
     font-size: 22px;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    font-family: var(--apple-display);
     font-weight: 700;
     letter-spacing: -0.015em;
     color: $text;
@@ -57,7 +57,7 @@
     padding: 6px 16px;
     border-radius: 980px;
     cursor: pointer;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13px;
     font-weight: 500;
     color: $text;
@@ -69,7 +69,7 @@
   }
 
   &__disclaimer {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 12px;
     color: $text-secondary;
     background: $surface;
@@ -89,7 +89,7 @@
     label {
       display: flex;
       flex-direction: column;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-family: var(--apple-text);
       font-size: 13px;
       font-weight: 500;
       color: $text-secondary;
@@ -101,7 +101,7 @@
         border-radius: 10px;
         background: $surface;
         color: $text;
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+        font-family: var(--apple-text);
         font-size: 14px;
         cursor: pointer;
         outline: none;
@@ -127,7 +127,7 @@
     button {
       padding: 8px 20px;
       border-radius: 980px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-family: var(--apple-text);
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;

@@ -3,10 +3,18 @@
 :root {
   --spring-easing: cubic-bezier(0.16, 1, 0.3, 1);
   --smooth-easing: cubic-bezier(0.25, 1, 0.5, 1);
-  --apple-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --apple-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Non-Apple platforms (Android, Windows, Linux) use Inter directly so mobile Chrome never falls back to Roboto */
+  --apple-display: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --apple-text: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --apple-font: var(--apple-text);
   --apple-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+}
+
+/* Genuine Apple SF Pro on iOS, iPadOS, and macOS */
+html.platform-apple {
+  --apple-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif;
+  --apple-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+  --apple-font: var(--apple-text);
 }
 
 html {
@@ -17,6 +25,7 @@ html {
 body {
   margin: 0;
   font-family: var(--apple-font);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   font-size: 17px;
   background-color: $background;
   color: $text;
@@ -27,9 +36,13 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
-  line-height: 1.47059;
-  letter-spacing: -0.022em;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html.platform-apple body {
+  letter-spacing: -0.018em;
 }
 
 body.menu-open {

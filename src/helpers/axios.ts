@@ -9,9 +9,11 @@ axios.defaults.baseURL =
 axios.interceptors.response.use(
   (response) => response,
   (error) => {
+    const status = error.response?.status;
+    const requestUrl = error.config?.url || "";
     if (
       error.response &&
-      (error.response.status === 401 || error.response.status === 403)
+      (status === 401 || (status === 403 && requestUrl.includes("/profile/check")))
     ) {
       clearSession();
       store.dispatch({ type: LOGOUT });

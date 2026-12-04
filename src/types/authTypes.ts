@@ -8,13 +8,20 @@ import {
   REGISTER_FAILURE,
 } from "../redux/constants/authConstants";
 
+export interface UserInfo {
+  username: string;
+  id: string;
+  avatar?: string;
+  bio?: string;
+  profileTitle?: string;
+  role?: "ADMIN" | "USER" | string;
+  admitted?: boolean;
+  createdAt?: string;
+}
+
 export interface AuthState {
   loading: boolean;
-  userInfo?: {
-    username: string;
-    id: string;
-    avatar?: string;
-  };
+  userInfo?: UserInfo;
   error?: string;
 }
 
@@ -24,11 +31,7 @@ export interface LoginRequestAction {
 
 export interface LoginSuccessAction {
   type: typeof LOGIN_SUCCESS;
-  payload: {
-    username: string;
-    id: string;
-    avatar?: string;
-  };
+  payload: UserInfo;
 }
 
 export interface LoginFailureAction {
@@ -42,11 +45,7 @@ export interface RegisterRequestAction {
 
 export interface RegisterSuccessAction {
   type: typeof REGISTER_SUCCESS;
-  payload: {
-    username: string;
-    id: string;
-    avatar?: string;
-  };
+  payload?: UserInfo;
 }
 
 export interface RegisterFailureAction {

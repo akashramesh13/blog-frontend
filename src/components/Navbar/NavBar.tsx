@@ -81,6 +81,9 @@ const NavBar: React.FC = () => {
     closeNavbar();
   };
 
+  const isAdmin = userInfo?.role === "ADMIN";
+  const canWrite = isAdmin || userInfo?.admitted === true;
+
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -96,7 +99,7 @@ const NavBar: React.FC = () => {
   }, []);
 
   return (
-    <nav className="navbar glass-high">
+    <nav className="navbar">
       <div id="scroll-progress"></div>
       <div className="navbar__left">
         <div className="navbar__brand">
@@ -116,7 +119,25 @@ const NavBar: React.FC = () => {
           {themeIcon()}
         </button>
 
-        {userInfo && (
+        {userInfo && isAdmin && (
+          <Link className="navbar__admin-btn" to="/admin" onClick={closeNavbar}>
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+            <span>Admin</span>
+          </Link>
+        )}
+
+        {userInfo && canWrite && (
           <Link id="add-post" className="navbar__write-btn" to="/post/new" onClick={handleAddNewPost}>
             <svg
               width="13"
@@ -131,7 +152,13 @@ const NavBar: React.FC = () => {
               <path d="M12 20h9" />
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
             </svg>
-            <span>Write</span>
+            <span>{isAdmin ? "Write" : "Submit Story"}</span>
+          </Link>
+        )}
+
+        {userInfo && !canWrite && (
+          <Link className="navbar__pending-pill" to="/profile" onClick={closeNavbar} title="Your account is awaiting admin admission">
+            Pending Admission
           </Link>
         )}
 
@@ -157,6 +184,17 @@ const NavBar: React.FC = () => {
                 >
                   My Profile
                 </Link>
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    onClick={() => {
+                      setIsProfileDropDownOpen(false);
+                      closeNavbar();
+                    }}
+                  >
+                    Admin Dashboard
+                  </Link>
+                )}
                 <button
                   onClick={() => {
                     setIsProfileDropDownOpen(false);

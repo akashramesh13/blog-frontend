@@ -26,7 +26,7 @@
   text-align: center;
 
   h2 {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    font-family: var(--apple-display);
     font-size: 20px;
     font-weight: 700;
     letter-spacing: -0.015em;
@@ -35,7 +35,7 @@
   }
 
   p {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     color: $text-secondary;
     font-size: 14px;
     margin-bottom: 1.8rem;
@@ -51,7 +51,7 @@
       flex: 1;
       padding: 8px 18px;
       border-radius: 980px;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-family: var(--apple-text);
       font-weight: 500;
       cursor: pointer;
       font-size: 14px;

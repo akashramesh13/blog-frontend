@@ -39,6 +39,7 @@ interface PostEditorProps {
   setCoverImage: (image: string | null) => void;
   readOnly: boolean;
   isEditing: boolean;
+  submitLabel?: string;
 }
 
 const PostEditor: React.FC<PostEditorProps> = ({
@@ -53,6 +54,7 @@ const PostEditor: React.FC<PostEditorProps> = ({
   setCoverImage,
   readOnly,
   isEditing,
+  submitLabel,
 }) => {
   const quillRef = useRef<ReactQuill | null>(null);
   const history = useHistory();
@@ -225,7 +227,7 @@ const PostEditor: React.FC<PostEditorProps> = ({
               Discard
             </button>
             <button className="btn-action" onClick={handleSave}>
-              {isEditing ? "Update" : "Publish"}
+              {submitLabel || (isEditing ? "Update" : "Publish")}
             </button>
           </div>
         </div>

@@ -29,7 +29,7 @@
   }
 
   &__title {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    font-family: var(--apple-display);
     font-size: clamp(44px, 6vw, 62px);
     font-weight: 700;
     letter-spacing: -0.03em;
@@ -39,7 +39,7 @@
   }
 
   &__intro {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: clamp(17px, 2.2vw, 20.5px);
     font-weight: 400;
     line-height: 1.55;
@@ -106,7 +106,7 @@
     height: 100%;
     border: none !important;
     background: transparent !important;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 14px;
     color: $text;
     letter-spacing: -0.01em;
@@ -139,7 +139,7 @@
   &__sort-btn {
     background: transparent;
     border: none;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13px;
     font-weight: 500;
     color: $text-secondary;
@@ -208,7 +208,7 @@
     padding: 8px 12px;
     border: none;
     background: transparent;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13px;
     font-weight: 400;
     color: $text;
@@ -244,7 +244,7 @@
     background: transparent;
     border: 1px solid transparent;
     color: $text-secondary;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 12.5px;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -308,7 +308,7 @@
     width: 100%;
 
     .home__load-more-text {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+      font-family: var(--apple-text);
       font-size: 13px;
       font-weight: 500;
       color: $text-secondary;
@@ -320,7 +320,7 @@
 
   &__end-message {
     text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13px;
     letter-spacing: -0.01em;
     color: $text-muted;
@@ -353,10 +353,40 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 0.6rem;
+    gap: 10px;
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__status-badge {
+    font-family: var(--apple-text);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 2px 9px;
+    border-radius: 980px;
+
+    &.status-pending {
+      color: #b25e09;
+      background: rgba(255, 159, 10, 0.14);
+      [data-theme="dark"] & {
+        color: #ffb340;
+      }
+    }
+
+    &.status-rejected {
+      color: #ff3b30;
+      background: rgba(255, 59, 48, 0.12);
+    }
   }
 
   &__category {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.09em;
@@ -365,7 +395,7 @@
   }
 
   &__date {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13px;
     font-weight: 400;
     color: $text-muted;
@@ -374,7 +404,7 @@
 
   /* Dominant editorial title */
   &__title {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+    font-family: var(--apple-display);
     font-size: clamp(25px, 3.4vw, 32px);
     font-weight: 600;
     line-height: 1.25;
@@ -403,7 +433,7 @@
 
   /* Short description / excerpt */
   &__excerpt {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 16px;
     font-weight: 400;
     line-height: 1.55;
@@ -417,7 +447,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    font-family: var(--apple-text);
     font-size: 13.5px;
     color: $text-muted;
   }
