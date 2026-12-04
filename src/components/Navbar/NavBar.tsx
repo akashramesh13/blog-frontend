@@ -196,6 +196,8 @@ const NavBar: React.FC = () => {
                   </Link>
                 )}
                 <button
+                  type="button"
+                  className="profile-dropdown__logout"
                   onClick={() => {
                     setIsProfileDropDownOpen(false);
                     setIsLogoutModalOpen(true);

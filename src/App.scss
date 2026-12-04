@@ -230,10 +230,7 @@ textarea:focus:not(:focus-visible) {
   }
 }
 
-a,
-a:visited,
-a:hover,
-a:active {
+a {
   color: $accent;
   text-decoration: none;
   transition: color 0.2s ease, opacity 0.2s ease;

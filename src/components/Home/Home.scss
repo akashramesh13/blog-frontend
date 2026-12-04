@@ -402,15 +402,16 @@
     letter-spacing: 0.01em;
   }
 
-  /* Dominant editorial title */
+  /* Dominant editorial title (Aeon × NYT optical serif paired with Apple UI metadata) */
   &__title {
-    font-family: var(--apple-display);
-    font-size: clamp(25px, 3.4vw, 32px);
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.022em;
+    font-family: "Newsreader", "Lora", "Playfair Display", Georgia, serif;
+    font-optical-sizing: auto;
+    font-size: clamp(26px, 3.4vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
     color: $text;
-    margin: 0.25rem 0 0.6rem;
+    margin: 0.25rem 0 0.55rem;
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -422,7 +423,8 @@
   }
 
   &__arrow {
-    font-size: 19px;
+    font-family: var(--apple-text);
+    font-size: 18px;
     color: $accent;
     opacity: 0;
     transform: translateX(-4px);
@@ -433,12 +435,13 @@
 
   /* Short description / excerpt */
   &__excerpt {
-    font-family: var(--apple-text);
-    font-size: 16px;
+    font-family: "Newsreader", "Lora", Georgia, serif;
+    font-optical-sizing: auto;
+    font-size: 17px;
     font-weight: 400;
     line-height: 1.55;
     color: $text-secondary;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.002em;
     margin: 0 0 1rem;
   }
 

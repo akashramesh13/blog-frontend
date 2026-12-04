@@ -171,187 +171,174 @@ input[type="file"] {
   font-family: var(--apple-text);
 }
 
-/* ---------------- QUILL TOOLBAR (Apple Bar) ---------------- */
+/* ---------------- QUILL TOOLBAR & CONTAINER (Scoped to Editor Only) ---------------- */
 
-.ql-toolbar {
-  border: 1px solid $border;
-  border-top-left-radius: 12px;
-  border-top-right-radius: 12px;
-  border-bottom: 1px solid $border;
-  background: $surface;
-  padding: 8px 12px;
+.editor-container {
+  .ql-toolbar {
+    border: 1px solid $border;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom: 1px solid $border;
+    background: $surface;
+    padding: 8px 12px;
 
-  position: sticky;
-  top: 52px;
-  z-index: 10;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-}
+    position: sticky;
+    top: 52px;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
 
-.ql-toolbar .ql-stroke {
-  stroke: $text-secondary;
-}
+  .ql-toolbar .ql-stroke,
+  .ql-toolbar .ql-stroke-miter {
+    stroke: $text-secondary;
+  }
 
-.ql-toolbar .ql-stroke-miter {
-  stroke: $text-secondary;
-}
+  .ql-toolbar .ql-fill,
+  .ql-toolbar .ql-stroke.ql-fill {
+    fill: $text-secondary;
+  }
 
-.ql-toolbar .ql-fill,
-.ql-toolbar .ql-stroke.ql-fill {
-  fill: $text-secondary;
-}
+  .ql-toolbar .ql-picker-label {
+    color: $text-secondary;
+    font-family: var(--apple-text);
+  }
 
-.ql-toolbar .ql-picker-label {
-  color: $text-secondary;
-  font-family: var(--apple-text);
-}
+  .ql-toolbar button:hover .ql-stroke,
+  .ql-toolbar .ql-picker-label:hover .ql-stroke,
+  .ql-toolbar button.ql-active .ql-stroke,
+  .ql-toolbar .ql-picker-label.ql-active .ql-stroke {
+    stroke: $accent;
+  }
 
-.ql-toolbar button:hover .ql-stroke,
-.ql-toolbar .ql-picker-label:hover .ql-stroke,
-.ql-toolbar button.ql-active .ql-stroke,
-.ql-toolbar .ql-picker-label.ql-active .ql-stroke {
-  stroke: $accent;
-}
+  .ql-toolbar button:hover .ql-fill,
+  .ql-toolbar .ql-picker-label:hover .ql-fill,
+  .ql-toolbar button.ql-active .ql-fill,
+  .ql-toolbar .ql-picker-label.ql-active .ql-fill {
+    fill: $accent;
+  }
 
-.ql-toolbar button:hover .ql-fill,
-.ql-toolbar .ql-picker-label:hover .ql-fill,
-.ql-toolbar button.ql-active .ql-fill,
-.ql-toolbar .ql-picker-label.ql-active .ql-fill {
-  fill: $accent;
-}
+  .ql-toolbar button:hover,
+  .ql-toolbar .ql-picker-label:hover,
+  .ql-toolbar button.ql-active,
+  .ql-toolbar .ql-picker-label.ql-active {
+    color: $accent;
+  }
 
-.ql-toolbar button:hover,
-.ql-toolbar .ql-picker-label:hover,
-.ql-toolbar button.ql-active,
-.ql-toolbar .ql-picker-label.ql-active {
-  color: $accent;
-}
+  .ql-toolbar .ql-picker-options {
+    background: $bg-card;
+    border-color: $border;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  }
 
-.ql-toolbar .ql-picker-options {
-  background: $bg-card;
-  border-color: $border;
-  border-radius: 10px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-}
+  .ql-toolbar .ql-picker.ql-expanded .ql-picker-label,
+  .ql-toolbar .ql-picker.ql-expanded .ql-picker-options {
+    border-color: $border;
+  }
 
-.ql-toolbar .ql-picker.ql-expanded .ql-picker-label {
-  border-color: $border;
-}
+  .ql-snow .ql-tooltip {
+    background-color: $bg-card;
+    border: 1px solid $border;
+    border-radius: 10px;
+    color: $text;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    margin-left: 60px;
 
-.ql-toolbar .ql-picker.ql-expanded .ql-picker-options {
-  border-color: $border;
-}
+    input[type="text"] {
+      border: 1px solid $border;
+      border-radius: 6px;
+      color: $text;
+      background: $surface;
+    }
 
-.ql-snow .ql-tooltip {
-  background-color: $bg-card;
-  border: 1px solid $border;
-  border-radius: 10px;
-  color: $text;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-}
+    a {
+      color: $accent;
+    }
+  }
 
-.ql-snow .ql-tooltip input[type="text"] {
-  border: 1px solid $border;
-  border-radius: 6px;
-  color: $text;
-  background: $surface;
-}
+  .ql-container.ql-snow {
+    border: 1px solid $border;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
 
-.ql-snow .ql-tooltip a {
-  color: $accent;
-}
+  .ql-snow .ql-editor pre.ql-syntax {
+    background: $code-background;
+    color: $text;
+  }
 
-.ql-container.ql-snow {
-  border: 1px solid $border;
-  border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
-}
+  .ql-snow .ql-picker.ql-header .ql-picker-item::before {
+    color: $text-secondary;
+  }
 
-.ql-snow .ql-editor pre.ql-syntax {
-  background: $code-background;
-  color: $text;
-}
+  .ql-container {
+    border: none;
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 320px;
+    background: $bg-card;
+  }
 
-.ql-snow .ql-picker.ql-header .ql-picker-item::before {
-  color: $text-secondary;
-}
+  .ql-editor {
+    font-family: var(--apple-text);
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.015em;
+    color: $text;
+    flex: 1;
+    height: 100%;
 
-/* ---------------- QUILL CONTAINER ---------------- */
+    &::before {
+      padding-top: 10px;
+      right: auto;
+      color: $text-placeholder;
+      font-style: normal;
+    }
 
-.ql-container {
-  border: none;
-  display: flex;
-  flex-direction: column;
-  font-size: 16px;
-  line-height: 1.6;
-  min-height: 320px;
-  background: $bg-card;
-}
+    h1,
+    h2,
+    h3 {
+      font-family: var(--apple-display);
+      margin: 1.4rem 0 0.5rem;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: $text;
+    }
 
-/* ---------------- EDITOR CONTENT ---------------- */
+    h1 { font-size: 26px; font-weight: 700; }
+    h2 { font-size: 21px; font-weight: 700; }
+    h3 { font-size: 18px; font-weight: 600; }
 
-.ql-editor {
-  font-family: var(--apple-text);
-  font-size: 16px;
-  line-height: 1.6;
-  letter-spacing: -0.015em;
-  color: $text;
-  flex: 1;
-  height: 100%;
-}
+    p {
+      margin: 0.8rem 0;
+    }
 
-.ql-editor::before {
-  padding-top: 10px;
-  right: auto;
-  color: $text-placeholder;
-  font-style: normal;
-}
+    blockquote {
+      border-left: 3px solid $accent;
+      padding-left: 1rem;
+      color: $text-secondary;
+      margin: 1.2rem 0;
+      font-style: normal;
+      background: $surface;
+      border-radius: 0 6px 6px 0;
+    }
 
-/* ---------------- TYPOGRAPHY ---------------- */
+    pre {
+      background: $code-background;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13.5px;
+      border: 1px solid $border;
+    }
 
-.ql-editor h1,
-.ql-editor h2,
-.ql-editor h3 {
-  font-family: var(--apple-display);
-  margin: 1.4rem 0 0.5rem;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: $text;
-}
-
-.ql-editor h1 { font-size: 26px; font-weight: 700; }
-.ql-editor h2 { font-size: 21px; font-weight: 700; }
-.ql-editor h3 { font-size: 18px; font-weight: 600; }
-
-.ql-editor p {
-  margin: 0.8rem 0;
-}
-
-.ql-editor blockquote {
-  border-left: 3px solid $accent;
-  padding-left: 1rem;
-  color: $text-secondary;
-  margin: 1.2rem 0;
-  font-style: normal;
-  background: $surface;
-  border-radius: 0 6px 6px 0;
-}
-
-.ql-editor pre {
-  background: $code-background;
-  padding: 12px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 13.5px;
-  border: 1px solid $border;
-}
-
-.ql-editor a {
-  color: $accent;
-  text-decoration: underline;
-}
-
-.ql-tooltip {
-  margin-left: 60px;
+    a {
+      color: $accent;
+      text-decoration: underline;
+    }
+  }
 }
 
 /* ---------------- HEADER BUTTONS (Apple Pills) ---------------- */
