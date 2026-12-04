@@ -6,7 +6,7 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 .post-view {
-  max-width: 920px;
+  max-width: 960px;
   margin: 48px auto 100px;
   padding: 24px 1.5rem 60px;
   box-sizing: border-box;
@@ -14,18 +14,6 @@
   @media (max-width: 768px) {
     margin: 24px auto 60px;
     padding: 16px 1.25rem 40px;
-  }
-
-  /* ---------------- SCROLL PROGRESS BAR ---------------- */
-  &__progress-bar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 2px;
-    background: $accent;
-    z-index: 9999;
-    pointer-events: none;
-    transition: width 0.08s ease-out;
   }
 
   &__loader {
@@ -120,7 +108,7 @@
   /* ---------------- HEADER ---------------- */
   &__header {
     width: 100%;
-    max-width: 760px;
+    max-width: 780px;
     margin: 1rem auto 2.5rem;
     text-align: center;
   }
@@ -140,33 +128,31 @@
   }
 
   &__title {
-    font-family: "Newsreader", "Lora", "Playfair Display", Georgia, serif;
-    font-optical-sizing: auto;
-    font-size: clamp(2.5rem, 5vw, 3.65rem);
+    font-family: "Lora", Georgia, serif;
+    font-size: clamp(2.6rem, 5vw, 3.75rem);
     font-weight: 500;
     letter-spacing: -0.02em;
-    line-height: 1.14;
+    line-height: 1.15;
     color: $text;
     margin: 0 0 1rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 
     @media (max-width: 768px) {
-      font-size: 2.15rem;
-      line-height: 1.18;
+      font-size: 2.2rem;
+      line-height: 1.2;
     }
   }
 
   &__subtitle {
-    font-family: "Newsreader", "Lora", "Libre Baskerville", Georgia, serif;
-    font-optical-sizing: auto;
-    font-size: clamp(1.22rem, 2.2vw, 1.45rem);
+    font-family: "Lora", Georgia, serif;
+    font-size: clamp(1.22rem, 2.2vw, 1.48rem);
     font-weight: 400;
     font-style: italic;
     line-height: 1.5;
     color: $text-secondary;
     margin: 0.6rem auto 1.75rem;
-    max-width: 680px;
+    max-width: 700px;
 
     @media (max-width: 768px) {
       font-size: 1.125rem;
@@ -390,7 +376,7 @@
   /* ---------------- TABLE OF CONTENTS (Minimal, borderless canvas) ---------------- */
   &__toc-wrapper {
     width: 100%;
-    max-width: 680px;
+    max-width: 720px;
     margin: 0 auto 2.75rem;
 
     .toc {
@@ -405,26 +391,25 @@
     }
   }
 
-  /* ---------------- CONTENT (Aeon.co × NYT Long-Form Prose — No Box) ---------------- */
+  /* ---------------- CONTENT (Aeon-Scale Large Readable Lora Prose — Zero Boxes) ---------------- */
   &__body {
     width: 100%;
-    max-width: 680px;
+    max-width: 720px;
     margin: 0 auto;
     background: transparent;
-    font-family: "Newsreader", "Lora", "Libre Baskerville", Georgia, serif;
-    font-optical-sizing: auto;
-    font-size: 1.3125rem; /* 21px editorial scale for Newsreader */
+    font-family: "Lora", Georgia, serif;
+    font-size: 1.375rem; /* 22px generous Aeon-like editorial scale */
     font-weight: 400;
-    line-height: 1.72;
+    line-height: 1.74;
     color: $text;
-    letter-spacing: 0.002em;
+    letter-spacing: 0.003em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
 
     @media (max-width: 768px) {
-      font-size: 1.1875rem; /* 19px on mobile */
-      line-height: 1.68;
+      font-size: 1.2rem; /* 19.2px mobile — clear & effortless */
+      line-height: 1.7;
     }
 
     /* Strip any Quill bubble container chrome/background completely */
@@ -442,7 +427,7 @@
     }
 
     p {
-      margin: 0 0 1.35rem 0;
+      margin: 0 0 1.45rem 0;
       color: $text;
     }
 
@@ -465,7 +450,7 @@
       color: inherit !important;
 
       p {
-        margin: 0 0 1.35rem 0;
+        margin: 0 0 1.45rem 0;
         color: $text;
       }
 
@@ -477,23 +462,22 @@
       /* Aeon / NYT subtle opening drop cap */
       > p:first-of-type::first-letter {
         float: left;
-        font-family: "Newsreader", "Playfair Display", Georgia, serif;
-        font-size: 3.65rem;
+        font-family: "Lora", Georgia, serif;
+        font-size: 3.85rem;
         font-weight: 500;
-        line-height: 0.82;
-        padding: 5px 11px 0 0;
+        line-height: 0.84;
+        padding: 5px 12px 0 0;
         color: $text;
       }
     }
 
-    /* Headings in Aeon/NYT Editorial Serif */
+    /* Headings in Lora Editorial Serif */
     h1,
     h2,
     h3 {
-      font-family: "Newsreader", "Lora", "Playfair Display", Georgia, serif;
-      font-optical-sizing: auto;
+      font-family: "Lora", Georgia, serif;
       font-weight: 600;
-      line-height: 1.24;
+      line-height: 1.25;
       color: $text;
       letter-spacing: -0.015em;
     }
@@ -678,13 +662,13 @@
     }
 
     &__title {
-      font-family: var(--apple-display);
-      font-size: 16.5px;
-      font-weight: 600;
+      font-family: "Lora", Georgia, serif;
+      font-size: 17.5px;
+      font-weight: 500;
       color: $text;
       line-height: 1.32;
       margin: 0 0 0.5rem;
-      letter-spacing: -0.012em;
+      letter-spacing: -0.015em;
     }
 
     &__subtitle {
@@ -733,7 +717,7 @@
   }
 
   &__thank-you {
-    font-family: "Newsreader", "Lora", "Libre Baskerville", Georgia, serif;
+    font-family: "Lora", Georgia, serif;
     font-style: italic;
     font-size: 16px;
     color: $text-muted;
@@ -763,7 +747,7 @@
     padding: 6rem 1.5rem;
 
     h2 {
-      font-family: "Newsreader", "Lora", "Playfair Display", Georgia, serif;
+      font-family: "Lora", Georgia, serif;
       font-size: 30px;
       font-weight: 500;
       color: $text;

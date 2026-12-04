@@ -38,7 +38,6 @@ const PostViewer: React.FC = () => {
 
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [relatedPosts, setRelatedPosts] = useState<IPost[]>([]);
   const menuRef = useRef<HTMLDivElement>(null);
 
@@ -121,20 +120,6 @@ const PostViewer: React.FC = () => {
       isSubscribed = false;
     };
   }, [post?.id, post?.category?.name]);
-
-  // SCROLL PROGRESS LISTENER
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const progress = (window.scrollY / totalHeight) * 100;
-        setScrollProgress(Math.min(100, Math.max(0, progress)));
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // CLOSE DROPDOWN ON OUTSIDE CLICK
   useEffect(() => {
@@ -267,16 +252,6 @@ const PostViewer: React.FC = () => {
       itemScope
       itemType="https://schema.org/BlogPosting"
     >
-      {/* Scroll Progress Bar at the very top */}
-      <div
-        className="post-view__progress-bar"
-        style={{ width: `${scrollProgress}%` }}
-        role="progressbar"
-        aria-valuenow={Math.round(scrollProgress)}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      />
-
       {loading && post?.id !== id ? (
         <div className="post-view__loader">
           <Loading />
