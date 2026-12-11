@@ -70,13 +70,13 @@
 }
 
 .toast-error {
-  border-color: rgba(255, 59, 48, 0.3);
-  .toast-icon { color: #FF3B30; }
+  border-color: color-mix(in srgb, $danger 30%, transparent);
+  .toast-icon { color: $danger; }
 }
 
 .toast-info {
-  border-color: rgba(0, 113, 227, 0.3);
-  .toast-icon { color: #0071E3; }
+  border-color: $border-strong;
+  .toast-icon { color: $accent; }
 }
 
 @keyframes appleToastIn {

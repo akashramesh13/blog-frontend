@@ -1,6 +1,5 @@
 // ─── SASS bridge ───
 // Each $variable wraps a CSS custom property set at runtime by ThemeContext.
-// Component SCSS files import this with: @use '../../styles/theme' as *;
 
 // Core
 $background:        var(--color-background);
@@ -8,6 +7,9 @@ $bg-gradient:       var(--color-bg-gradient);
 $bg-card:           var(--color-bg-card);
 $accent:            var(--color-accent);
 $accent-secondary:  var(--color-accent-secondary);
+$fill-dark:         var(--color-fill-dark);
+$on-dark:           var(--color-on-dark);
+$danger:            var(--color-danger);
 $surface:           var(--color-surface);
 $surface2:          var(--color-surface2);
 $grid-color:        var(--color-grid-color);
@@ -20,6 +22,7 @@ $text-placeholder:  var(--color-text-placeholder);
 
 // Borders & Glass
 $border:            var(--color-border);
+$border-strong:     var(--color-border-strong);
 $border-hover:      var(--color-border-hover);
 $glass-border:      var(--color-glass-border);
 $glass-highlight:   var(--color-glass-highlight);
@@ -34,6 +37,8 @@ $code-background:   var(--color-code-background);
 $selection:         var(--color-selection);
 $selection-text:    var(--color-selection-text);
 $hover-overlay:     var(--color-hover-overlay);
+$shadow:            var(--color-shadow);
+$shadow-sm:         var(--color-shadow-sm);
 
 // Categories
 $category-bg:           var(--color-category-bg);

@@ -93,14 +93,14 @@
   }
 }
 
-/* delete (Apple Destructive Red) */
+/* delete (Editorial Destructive) */
 .delete-button {
-  background: #FF3B30 !important;
+  background: $danger !important;
   color: #ffffff !important;
   border: 1px solid transparent !important;
 
   &:hover {
-    background: #E0352B !important;
+    opacity: 0.88;
     transform: scale(1.01);
   }
 }

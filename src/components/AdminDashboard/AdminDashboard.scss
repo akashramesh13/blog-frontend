@@ -139,8 +139,8 @@
     .tab-badge {
       font-size: 11px;
       font-weight: 600;
-      background: $accent;
-      color: #ffffff;
+      background: $fill-dark;
+      color: $on-dark;
       padding: 1px 7px;
       border-radius: 980px;
       line-height: 1.4;
@@ -434,12 +434,12 @@
     }
 
     &.approve {
-      background: $accent;
+      background: $fill-dark;
       border-color: transparent;
-      color: #ffffff;
+      color: $on-dark;
 
       &:hover:not(:disabled) {
-        background: $accent-secondary;
+        opacity: 0.88;
       }
     }
 

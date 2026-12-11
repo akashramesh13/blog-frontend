@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useCallback, useState } from "react";
-import { useHistory, useLocation } from "react-router-dom";
+import React, { useEffect, useRef, useState } from "react";
+import { Link, useHistory, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/reducers";
 import {
@@ -8,6 +8,7 @@ import {
   clearPosts,
 } from "../../redux/actions/postsActions";
 import Post from "../Post/Post";
+import Pagination from "../Pagination/Pagination";
 import "./Home.scss";
 import Loading from "../Loading/Loading";
 
@@ -54,7 +55,10 @@ const Home: React.FC = () => {
   // Debounce search query
   const [debouncedSearch, setDebouncedSearch] = useState(initialSearch);
   useEffect(() => {
-    const handler = setTimeout(() => setDebouncedSearch(searchQuery), 400);
+    const handler = setTimeout(() => {
+      setPage(0);
+      setDebouncedSearch(searchQuery);
+    }, 400);
     return () => clearTimeout(handler);
   }, [searchQuery]);
 
@@ -68,15 +72,16 @@ const Home: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search]);
 
-  // Reset + initial fetch whenever filters change
+  // Fetch the active discrete page cleanly (no infinite scroll appending)
   useEffect(() => {
-    dispatch(clearPosts());
-    setPage(0);
-    dispatch(fetchPosts(0, PAGE_SIZE, selectedCategory, debouncedSearch, true, sortBy));
-  }, [selectedCategory, debouncedSearch, sortBy, dispatch]);
+    dispatch(fetchPosts(page, PAGE_SIZE, selectedCategory, debouncedSearch, true, sortBy));
+  }, [page, selectedCategory, debouncedSearch, sortBy, dispatch]);
 
   useEffect(() => {
     dispatch(fetchCategories());
+    return () => {
+      dispatch(clearPosts());
+    };
   }, [dispatch]);
 
   const handleOnPostClick = (post: IPost) => {
@@ -84,88 +89,37 @@ const Home: React.FC = () => {
   };
 
   const handleCategoryClick = (categoryName: string) => {
+    setPage(0);
     setSelectedCategory((prev) => (prev === categoryName ? null : categoryName));
   };
 
-  // ── Sentinel-based IntersectionObserver ──────────────────────────────────
-  // We attach the observer to a sentinel div AFTER the post list, not the
-  // last post itself. This ensures the load only triggers when the user has
-  // actually scrolled past all rendered posts.
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
-  const observerRef = useRef<IntersectionObserver | null>(null);
-
-  // Stable ref for mutable values we need inside the observer callback
-  const stateRef = useRef({ loading, page, totalPages, selectedCategory, debouncedSearch, sortBy });
-  useEffect(() => {
-    stateRef.current = { loading, page, totalPages, selectedCategory, debouncedSearch, sortBy };
-  });
-
-  const attachObserver = useCallback(() => {
-    if (observerRef.current) observerRef.current.disconnect();
-
-    observerRef.current = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry.isIntersecting) return;
-
-        const { loading: isLoading, page: curPage, totalPages: total,
-                selectedCategory: cat, debouncedSearch: search, sortBy: sort } = stateRef.current;
-
-        // Only fetch if not already loading and there are more pages
-        if (!isLoading && curPage + 1 < total) {
-          const nextPage = curPage + 1;
-          setPage(nextPage);
-          dispatch(fetchPosts(nextPage, PAGE_SIZE, cat, search, false, sort));
-        }
-      },
-      {
-        // Fire when the sentinel enters the viewport — no threshold tricks
-        threshold: 0,
-        // Add a small rootMargin so it loads slightly before the sentinel
-        // hits the bottom edge (50px ahead = feels seamless, not eager)
-        rootMargin: "0px 0px 50px 0px",
-      },
-    );
-
-    if (sentinelRef.current) {
-      observerRef.current.observe(sentinelRef.current);
+  const handlePageChange = (nextPage: number, scrollToTop = false) => {
+    if (nextPage < 0 || nextPage >= totalPages || nextPage === page) return;
+    setPage(nextPage);
+    if (scrollToTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }, [dispatch]);
-
-  // Re-attach observer every time loading finishes (loading goes false)
-  // so we're always watching the sentinel.
-  useEffect(() => {
-    if (!loading) {
-      attachObserver();
-    }
-    return () => observerRef.current?.disconnect();
-  }, [loading, attachObserver]);
-
-  // Also attach when the sentinel node mounts
-  const setSentinel = useCallback(
-    (node: HTMLDivElement | null) => {
-      sentinelRef.current = node;
-      if (node && !loading) {
-        attachObserver();
-      }
-    },
-    [loading, attachObserver],
-  );
+  };
 
   const isInitialLoad = loading && posts.length === 0;
-  const isLoadingMore = loading && posts.length > 0;
-  const hasMore = page + 1 < totalPages;
 
   return (
     <div className="home-container">
       <div className="home">
         <header className="home__header">
-          <h1 className="home__title">Pixel Pursuit</h1>
-          <p className="home__intro">
-            Writing on engineering, design, and ideas that matter.
-          </p>
+          <div className="home__header-top">
+            <div className="home__brand-copy">
+              <div className="home__title-row">
+                <h1 className="home__title">Pixel Pursuit</h1>
+                <Link className="home__why-link" to="/about">
+                  See why it exists &rarr;
+                </Link>
+              </div>
+              <p className="home__intro">
+                Writing on engineering, design, and ideas that matter.
+              </p>
+            </div>
 
-          <div className="home__controls">
             <div className="home__search-box">
               <svg
                 className="home__search-icon"
@@ -184,7 +138,7 @@ const Home: React.FC = () => {
               <input
                 type="text"
                 className="home__search-input"
-                placeholder="Search stories..."
+                placeholder="Search title, description, content, category..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
@@ -218,6 +172,7 @@ const Home: React.FC = () => {
                       type="button"
                       className={`home__sort-option ${sortBy === "latest" ? "selected" : ""}`}
                       onClick={() => {
+                        setPage(0);
                         setSortBy("latest");
                         setIsSortOpen(false);
                       }}
@@ -235,6 +190,7 @@ const Home: React.FC = () => {
                       type="button"
                       className={`home__sort-option ${sortBy === "likes" ? "selected" : ""}`}
                       onClick={() => {
+                        setPage(0);
                         setSortBy("likes");
                         setIsSortOpen(false);
                       }}
@@ -252,8 +208,22 @@ const Home: React.FC = () => {
                 )}
               </div>
             </div>
+          </div>
 
+          <div className="home__controls">
             <div className="home__categories-filter">
+              <button
+                type="button"
+                onClick={() => {
+                  setPage(0);
+                  setSelectedCategory(null);
+                }}
+                className={`home__category-tab ${
+                  selectedCategory === null ? "active" : ""
+                }`}
+              >
+                All stories
+              </button>
               {categories.map((category) => (
                 <button
                   type="button"
@@ -270,7 +240,17 @@ const Home: React.FC = () => {
           </div>
         </header>
 
-        <div className="home__feed">
+        {!isInitialLoad && posts.length > 0 && (
+          <Pagination
+            position="top"
+            currentPage={page}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+            disabled={loading}
+          />
+        )}
+
+        <div className={`home__feed ${loading && posts.length > 0 ? "is-paging" : ""}`}>
           {isInitialLoad ? (
             <Loading />
           ) : posts.length === 0 && !loading ? (
@@ -286,20 +266,14 @@ const Home: React.FC = () => {
           )}
         </div>
 
-        {/* Sentinel — sits below the post list; observed for scroll-triggered loads */}
-        {!isInitialLoad && <div ref={setSentinel} className="scroll-sentinel" />}
-
-        {/* Bottom spinner — only shown while paginating (not initial load) */}
-        {isLoadingMore && (
-          <div className="home__load-more-spinner">
-            <Loading inline size="large" />
-            <span className="home__load-more-text">Loading more stories...</span>
-          </div>
-        )}
-
-        {/* End-of-feed message */}
-        {!loading && !hasMore && posts.length > 0 && (
-          <p className="home__end-message">You've reached the end</p>
+        {!isInitialLoad && posts.length > 0 && (
+          <Pagination
+            position="bottom"
+            currentPage={page}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+            disabled={loading}
+          />
         )}
       </div>
     </div>

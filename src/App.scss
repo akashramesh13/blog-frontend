@@ -1,20 +1,12 @@
 @use './styles/theme' as *;
 
 :root {
-  --spring-easing: cubic-bezier(0.16, 1, 0.3, 1);
-  --smooth-easing: cubic-bezier(0.25, 1, 0.5, 1);
-  /* Non-Apple platforms (Android, Windows, Linux) use Inter directly so mobile Chrome never falls back to Roboto */
-  --apple-display: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --apple-text: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --spring-easing: cubic-bezier(0.2, 0.9, 0.22, 1);
+  --smooth-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --apple-display: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --apple-text: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --apple-font: var(--apple-text);
-  --apple-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
-}
-
-/* Genuine Apple SF Pro on iOS, iPadOS, and macOS */
-html.platform-apple {
-  --apple-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", sans-serif;
-  --apple-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
-  --apple-font: var(--apple-text);
+  --apple-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 html {
@@ -25,8 +17,7 @@ html {
 body {
   margin: 0;
   font-family: var(--apple-font);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  font-size: 17px;
+  font-size: 16px;
   background-color: $background;
   color: $text;
   overflow-x: hidden;
@@ -37,22 +28,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   line-height: 1.5;
-  letter-spacing: -0.011em;
+  letter-spacing: -0.008em;
   transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-html.platform-apple body {
-  letter-spacing: -0.018em;
 }
 
 body.menu-open {
   overflow: hidden;
-}
-
-/* ─── Apple HIG: Pure clean canvas, no decorative grid or mouse glow ─── */
-#bg-canvas,
-#bg-glow {
-  display: none !important;
 }
 
 /* ─── MATERIAL SYSTEM (Apple Translucency & Cards) ─── */
@@ -148,11 +129,11 @@ textarea:focus:not(:focus-visible) {
   outline: none;
 }
 
-/* GLOBAL BUTTON STYLES (Apple Pill CTAs) */
+/* GLOBAL BUTTON STYLES (Naazhi Obsidian Pill CTAs) */
 .btn-action {
   font-family: var(--apple-font);
-  background: $accent;
-  color: #ffffff;
+  background: $fill-dark;
+  color: $on-dark;
   border: 1px solid transparent;
   padding: 8px 18px;
   font-size: 14px;
@@ -160,7 +141,7 @@ textarea:focus:not(:focus-visible) {
   line-height: 1.42859;
   letter-spacing: -0.016em;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: opacity 0.18s ease, transform 0.15s ease;
   border-radius: 980px;
   display: inline-flex;
   align-items: center;
@@ -169,11 +150,11 @@ textarea:focus:not(:focus-visible) {
   box-shadow: none;
 
   &, &:visited, &:link {
-    color: #ffffff;
+    color: $on-dark;
   }
 
   &:hover {
-    background: $accent-secondary;
+    opacity: 0.88;
     transform: translateY(-1px);
     box-shadow: none;
   }

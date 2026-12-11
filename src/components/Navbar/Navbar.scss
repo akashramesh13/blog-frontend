@@ -34,19 +34,6 @@
   }
 }
 
-/* ---------------- SCROLL PROGRESS BAR ---------------- */
-
-#scroll-progress {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 0%;
-  height: 2px;
-  background: $accent;
-  transition: width 0.1s ease-out;
-  z-index: 1001;
-}
-
 /* ---------------- LEFT ---------------- */
 
 .navbar__left {
@@ -60,7 +47,7 @@
   font-family: var(--apple-display);
   font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: $text;
   text-decoration: none;
   display: inline-flex;
@@ -95,32 +82,27 @@
   font-family: var(--apple-text);
   font-size: 13px;
   font-weight: 500;
-  color: $text !important;
+  color: $on-dark !important;
   cursor: pointer;
   text-decoration: none !important;
-  padding: 5px 14px;
+  padding: 6px 14px;
   border-radius: 980px;
-  background: $surface;
-  border: 1px solid $border;
+  background: $fill-dark;
+  border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 
   svg {
-    color: $text-secondary;
-    transition: color 0.15s ease;
+    color: $on-dark;
+    transition: opacity 0.15s ease;
   }
 
   &:hover {
-    background: $surface2;
-    border-color: $text-muted;
-    color: $text !important;
+    opacity: 0.88;
+    color: $on-dark !important;
     transform: translateY(-0.5px);
-
-    svg {
-      color: $accent;
-    }
   }
 
   &:active {
@@ -135,10 +117,11 @@
   color: $text !important;
   cursor: pointer;
   text-decoration: none !important;
-  padding: 5px 14px;
+  padding: 6px 14px;
   border-radius: 980px;
-  background: $surface;
-  border: 1px solid $border;
+  background: $bg-card;
+  border: 1px solid $border-strong;
+  box-shadow: $shadow-sm;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -150,13 +133,13 @@
   }
 
   &:hover {
-    background: $surface2;
-    border-color: $text-muted;
+    background: $surface;
+    border-color: $border-hover;
     color: $text !important;
     transform: translateY(-0.5px);
 
     svg {
-      color: $accent;
+      color: $text;
     }
   }
 
@@ -270,21 +253,12 @@
   border-top: 1px solid $border;
   border-top-left-radius: 0;
   border-top-right-radius: 0;
-  color: #FF3B30;
-
-  [data-theme="dark"] & {
-    color: #FF453A;
-  }
+  color: $danger;
 
   &:hover {
-    background: rgba(255, 59, 48, 0.1);
-    color: #FF3B30;
+    background: color-mix(in srgb, $danger 10%, transparent);
+    color: $danger;
     border-radius: 8px;
-
-    [data-theme="dark"] & {
-      background: rgba(255, 69, 58, 0.14);
-      color: #FF453A;
-    }
   }
 }
 
@@ -316,8 +290,8 @@
   }
 }
 
-/* Login / Register links */
-.navbar__right > a:not(#add-post):not(.theme-toggle) {
+/* Login / Register / About links */
+.navbar__right > a:not(#add-post):not(.theme-toggle):not(.navbar__admin-btn):not(.navbar__pending-pill) {
   font-family: var(--apple-text);
   font-size: 14px;
   font-weight: 400;
@@ -396,7 +370,7 @@
     width: 100%;
     height: calc(100vh - 48px);
     height: calc(100dvh - 48px);
-    background: $background; /* True Apple primary canvas (#FFFFFF light / #000000 OLED dark) */
+    background: $background; /* Crisp white (#FFFFFF light / #0B0B0C dark) */
     border-bottom: 1px solid $border;
     flex-direction: column;
     align-items: stretch;

@@ -1,9 +1,10 @@
-import React, { useEffect, useRef, useCallback, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useHistory } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../../redux/reducers";
 import { fetchPosts, clearPosts } from "../../redux/actions/postsActions";
 import Post from "../Post/Post";
+import Pagination from "../Pagination/Pagination";
 import "./Essays.scss";
 import Loading from "../Loading/Loading";
 import { ThunkDispatch } from "redux-thunk";
@@ -11,6 +12,8 @@ import { AnyAction } from "redux";
 import { IPost } from "../../types/postsTypes";
 
 type AppDispatch = ThunkDispatch<RootState, void, AnyAction>;
+
+const PAGE_SIZE = 5;
 
 const Essays: React.FC = () => {
   const history = useHistory();
@@ -20,38 +23,30 @@ const Essays: React.FC = () => {
   );
 
   const [page, setPage] = useState(0);
-  const size = 5;
-  const observer = useRef<IntersectionObserver | null>(null);
 
   useEffect(() => {
-    dispatch(clearPosts());
-    setPage(0);
-    dispatch(fetchPosts(0, size, null, "", true, "latest"));
+    dispatch(fetchPosts(page, PAGE_SIZE, null, "", true, "latest"));
+  }, [page, dispatch]);
+
+  useEffect(() => {
+    return () => {
+      dispatch(clearPosts());
+    };
   }, [dispatch]);
 
   const handleOnPostClick = (post: IPost) => {
     history.push(`/post/view/${post.id}`, post);
   };
 
-  const lastPostRef = useCallback(
-    (node: HTMLDivElement) => {
-      if (loading) return;
-      if (observer.current) observer.current.disconnect();
+  const handlePageChange = (nextPage: number, scrollToTop = false) => {
+    if (nextPage < 0 || nextPage >= totalPages || nextPage === page) return;
+    setPage(nextPage);
+    if (scrollToTop) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
-      observer.current = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting && page + 1 < totalPages) {
-            setPage((prev) => prev + 1);
-            dispatch(fetchPosts(page + 1, size, null, "", false, "latest"));
-          }
-        },
-        { threshold: 1 },
-      );
-
-      if (node) observer.current.observe(node);
-    },
-    [loading, page, totalPages, dispatch],
-  );
+  const isInitialLoad = loading && posts.length === 0;
 
   return (
     <div className="essays-container">
@@ -60,18 +55,37 @@ const Essays: React.FC = () => {
         <p>Explore the complete archive of Pixel Pursuit.</p>
       </div>
 
-      <div className="essays-grid">
-        {posts.map((post, index) => {
-          const isLast = index === posts.length - 2;
-          return (
-            <div ref={isLast ? lastPostRef : null} key={post.id} className="grid-item-wrapper">
+      {!isInitialLoad && posts.length > 0 && (
+        <Pagination
+          position="top"
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+          disabled={loading}
+        />
+      )}
+
+      {isInitialLoad ? (
+        <Loading />
+      ) : (
+        <div className="essays-grid" style={{ marginTop: "1.25rem" }}>
+          {posts.map((post) => (
+            <div key={post.id} className="grid-item-wrapper">
               <Post post={post} handleOnPostClick={handleOnPostClick} />
             </div>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
 
-      {loading && <Loading />}
+      {!isInitialLoad && posts.length > 0 && (
+        <Pagination
+          position="bottom"
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+          disabled={loading}
+        />
+      )}
     </div>
   );
 };

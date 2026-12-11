@@ -5,6 +5,7 @@ interface ConfirmModalProps {
   isOpen: boolean;
   onClose: () => void;
   onConfirm: () => void;
+  onSecondary?: () => void;
   title: string;
   message: string;
   confirmText?: string;
@@ -12,7 +13,7 @@ interface ConfirmModalProps {
 }
 
 const ConfirmModal: React.FC<ConfirmModalProps> = ({ 
-  isOpen, onClose, onConfirm, title, message, confirmText = "Confirm", cancelText = "Cancel" 
+  isOpen, onClose, onConfirm, onSecondary, title, message, confirmText = "Confirm", cancelText = "Cancel" 
 }) => {
   if (!isOpen) return null;
 
@@ -22,8 +23,8 @@ const ConfirmModal: React.FC<ConfirmModalProps> = ({
         <h2>{title}</h2>
         <p>{message}</p>
         <div className="confirm-modal-actions">
-          <button className="btn-action cancel-btn" onClick={onClose}>{cancelText}</button>
-          <button className="btn-action confirm-btn" onClick={onConfirm}>{confirmText}</button>
+          <button type="button" className="btn-action cancel-btn" onClick={onSecondary || onClose}>{cancelText}</button>
+          <button type="button" className="btn-action confirm-btn" onClick={onConfirm}>{confirmText}</button>
         </div>
       </div>
     </div>

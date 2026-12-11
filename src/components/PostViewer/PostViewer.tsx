@@ -9,6 +9,7 @@ import { ThunkDispatch } from "redux-thunk";
 import { AnyAction } from "redux";
 import DeleteModal from "../DeleteModal/DeleteModal";
 import TableOfContents from "../TableOfContents/TableOfContents";
+import CommentsSection from "../CommentsSection/CommentsSection";
 import ReactQuill from "react-quill";
 import { formatDate } from "../../utils/formatDate";
 import axios from "../../helpers/axios";
@@ -442,6 +443,12 @@ const PostViewer: React.FC = () => {
           <main className="post-view__body post-content entry-content-body" itemProp="articleBody">
             <ReactQuill value={parsedContent} readOnly theme="bubble" />
           </main>
+
+          {/* DISCUSSION & COMMENTS */}
+          <CommentsSection
+            postId={post.id!}
+            isApproved={!post.status || post.status === "APPROVED"}
+          />
 
           {/* YOU MIGHT ALSO LIKE (3 cards in a horizontal row on desktop) */}
           {relatedPosts.length > 0 && (

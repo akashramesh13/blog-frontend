@@ -31,20 +31,14 @@ function applyTheme(theme: Theme): void {
 }
 
 function updateFavicon(themeName: "light" | "dark"): void {
-  let accentColor = "#0071E3"; // Apple Blue
-  let bgColor = "#FFFFFF";
-  let textColor = "#1D1D1F";
-
-  if (themeName === "dark") {
-    accentColor = "#2997FF"; // Apple Blue (dark)
-    bgColor = "#000000";
-    textColor = "#F5F5F7";
-  }
+  const accentColor = themeName === "dark" ? "#3B82F6" : "#0071E3";
+  const bgColor = themeName === "dark" ? "#111111" : "#FFFFFF";
+  const textColor = themeName === "dark" ? "#F5F5F7" : "#111111";
 
   const svg = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
   <rect width="100" height="100" rx="24" fill="${bgColor}" />
-  <text x="50" y="68" font-family="monospace, system-ui, -apple-system, sans-serif" font-size="46" font-weight="900" fill="${textColor}" text-anchor="middle" letter-spacing="-2">
+  <text x="50" y="66" font-family="Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="44" font-weight="600" fill="${textColor}" text-anchor="middle" letter-spacing="-2">
     <tspan fill="${accentColor}">&lt;</tspan>P<tspan fill="${accentColor}">/&gt;</tspan>
   </text>
 </svg>`.trim();
@@ -57,7 +51,12 @@ function updateFavicon(themeName: "light" | "dark"): void {
     link.rel = "icon";
     document.head.appendChild(link);
   }
+  const previousUrl = link.dataset.objectUrl;
   link.href = url;
+  link.dataset.objectUrl = url;
+  if (previousUrl) {
+    URL.revokeObjectURL(previousUrl);
+  }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -73,7 +72,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     () => window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
 
-  // Listen for OS theme changes
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const handler = (e: MediaQueryListEvent) => setSystemIsDark(e.matches);
@@ -84,12 +82,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const resolvedTheme: "light" | "dark" =
     themeMode === "system" ? (systemIsDark ? "dark" : "light") : themeMode;
 
-  // Apply CSS custom properties before paint
   useLayoutEffect(() => {
     const themeMap = { light: lightTheme, dark: darkTheme };
     const theme = themeMap[resolvedTheme];
     applyTheme(theme);
     document.documentElement.setAttribute("data-theme", resolvedTheme);
+    document.documentElement.style.colorScheme = resolvedTheme;
     updateFavicon(resolvedTheme);
 
     let metaThemeColor = document.querySelector("meta[name='theme-color']") as HTMLMetaElement | null;
@@ -98,7 +96,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       metaThemeColor.name = "theme-color";
       document.head.appendChild(metaThemeColor);
     }
-    metaThemeColor.content = resolvedTheme === "dark" ? "#000000" : "#ffffff";
+    metaThemeColor.content = resolvedTheme === "dark" ? "#0B0B0C" : "#ffffff";
   }, [resolvedTheme]);
 
   const setThemeMode = (mode: ThemeMode) => {

@@ -115,11 +115,11 @@
     transition: all 0.2s ease;
     
     &.save-btn {
-      background: $accent;
-      color: #ffffff;
+      background: $fill-dark;
+      color: $on-dark;
 
       &:hover {
-        background: $accent-secondary;
+        opacity: 0.88;
       }
     }
 
@@ -285,9 +285,9 @@
   }
   
   .save-btn {
-    background: $accent;
-    color: #ffffff;
-    &:hover { background: $accent-secondary; }
+    background: $fill-dark;
+    color: $on-dark;
+    &:hover { opacity: 0.88; }
   }
 }
 

@@ -34,12 +34,13 @@
   gap: 6px;
   padding: 4px 14px;
   border-radius: 980px;
-  background: rgba(0, 113, 227, 0.08);
+  background: $surface;
+  border: 1px solid $border;
   font-family: var(--apple-text);
   font-size: 12px;
-  font-weight: 600;
-  color: $accent;
-  margin-bottom: 12px;
+  font-weight: 500;
+  color: $text-secondary;
+  margin-bottom: 14px;
   letter-spacing: -0.01em;
 
   .badge-sparkle {
@@ -52,9 +53,9 @@
 
 .register-card h1 {
   font-family: var(--apple-display);
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.028em;
   color: $text;
   margin-top: 0;
   margin-bottom: 6px;
@@ -76,46 +77,35 @@
   position: relative;
   width: 100%;
   height: 56px;
-  background: #FFFFFF;
-  border: 1px solid #D2D2D7;
+  background: $bg-card;
+  border: 1px solid $border-strong;
   border-radius: 12px;
   margin-top: 1rem;
   margin-bottom: 0.25rem;
   box-sizing: border-box;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
-  [data-theme="dark"] & {
-    background: #2C2C2E;
-    border-color: rgba(84, 84, 88, 0.65);
-  }
-
   &:hover {
-    border-color: #86868B;
+    border-color: $border-hover;
   }
 
-  /* Focused State: Apple Blue 2px stroke */
   &:focus-within {
     border: 2px solid $accent;
-    background: #FFFFFF;
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
-
-    [data-theme="dark"] & {
-      background: #2C2C2E;
-      box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.2);
-    }
+    background: $bg-card;
+    box-shadow: 0 0 0 4px $selection;
   }
 
-  /* Error State: Apple System Red */
+  /* Error State: Editorial Danger */
   &.has-error {
-    border: 1.5px solid #FF3B30 !important;
-    background: rgba(255, 59, 48, 0.03);
+    border: 1.5px solid $danger !important;
+    background: color-mix(in srgb, $danger 4%, transparent);
 
     &:focus-within {
-      box-shadow: 0 0 0 4px rgba(255, 59, 48, 0.15);
+      box-shadow: 0 0 0 4px color-mix(in srgb, $danger 15%, transparent);
     }
 
     label {
-      color: #FF3B30;
+      color: $danger;
     }
   }
 
@@ -219,7 +209,7 @@
   }
 
   &.invalid {
-    color: #FF3B30;
+    color: $danger;
   }
 }
 
@@ -228,26 +218,25 @@
 .register-button {
   margin-top: 1.25rem;
   width: 100%;
-  background: $accent;
+  background: $fill-dark;
   border: 1px solid transparent;
   padding: 11px 20px;
   font-family: var(--apple-text);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: $on-dark;
   border-radius: 980px;
   cursor: pointer;
   box-shadow: none;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: opacity 0.2s ease, transform 0.15s ease;
   display: flex;
   justify-content: center;
   align-items: center;
 
   &:hover:not(:disabled) {
-    background: $accent-secondary;
+    opacity: 0.88;
     transform: translateY(-1px);
-    box-shadow: none;
   }
 
   &:active:not(:disabled) {
@@ -337,9 +326,9 @@
 }
 
 .error {
-  color: #FF3B30;
-  background: rgba(255, 59, 48, 0.08);
-  border: 1px solid rgba(255, 59, 48, 0.2);
+  color: $danger;
+  background: color-mix(in srgb, $danger 8%, transparent);
+  border: 1px solid color-mix(in srgb, $danger 20%, transparent);
 }
 
 .success {

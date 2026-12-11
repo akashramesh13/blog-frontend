@@ -362,13 +362,13 @@ input[type="file"] {
 }
 
 .save-button {
-  background: $accent;
-  color: #ffffff;
+  background: $fill-dark;
+  color: $on-dark;
   border: 1px solid transparent;
   box-shadow: none;
 
   &:hover {
-    background: $accent-secondary;
+    opacity: 0.88;
     transform: translateY(-1px);
     box-shadow: none;
   }

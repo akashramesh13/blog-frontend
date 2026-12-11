@@ -71,11 +71,11 @@
     }
 
     .confirm-btn {
-      background: $accent;
-      color: #ffffff;
+      background: $fill-dark;
+      color: $on-dark;
 
       &:hover {
-        background: $accent-secondary;
+        opacity: 0.88;
         transform: scale(1.01);
       }
     }

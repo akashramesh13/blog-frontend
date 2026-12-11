@@ -1,18 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
-  <!-- Smooth dark rounded squircle background (matches portfolio) -->
-  <rect width="100" height="100" rx="24" fill="#121212" />
-  
-  <!-- Crisp <P/> Text (blog variant of portfolio's <A/>) -->
-  <text 
-    x="50" 
-    y="68" 
-    font-family="monospace, system-ui, -apple-system, sans-serif" 
-    font-size="46" 
-    font-weight="900" 
-    fill="#ffffff" 
+  <rect width="100" height="100" rx="24" fill="#111111" />
+  <text
+    x="50"
+    y="66"
+    font-family="Geist Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="44"
+    font-weight="600"
+    fill="#F5F5F7"
     text-anchor="middle"
     letter-spacing="-2"
   >
-    <tspan fill="#f5a97f">&lt;</tspan>P<tspan fill="#f5a97f">/&gt;</tspan>
+    <tspan fill="#3B82F6">&lt;</tspan>P<tspan fill="#3B82F6">/&gt;</tspan>
   </text>
 </svg>

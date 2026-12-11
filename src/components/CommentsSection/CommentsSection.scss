@@ -1,0 +1,349 @@
+@use '../../styles/theme' as *;
+
+.comments-section {
+  width: 100%;
+  max-width: min(1040px, 86vw);
+  margin: 4rem auto 1rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid $border;
+
+  @media (max-width: 768px) {
+    max-width: 100%;
+    margin: 3rem auto 1rem;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 1.35rem;
+  }
+
+  &__title {
+    font-family: var(--apple-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: $text;
+    margin: 0 0 0.35rem;
+  }
+
+  &__count {
+    font-family: var(--apple-mono);
+    font-size: 1rem;
+    font-weight: 400;
+    color: $text-muted;
+  }
+
+  &__privacy {
+    font-family: var(--apple-text);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: $text-secondary;
+    margin: 0;
+
+    a {
+      color: $accent;
+      font-weight: 500;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  &__state {
+    font-family: var(--apple-text);
+    font-size: 14.5px;
+    color: $text-secondary;
+    padding: 1.5rem 0;
+    margin: 0;
+
+    &.error {
+      color: $danger;
+    }
+  }
+}
+
+.comments-composer {
+  background: $bg-card;
+  border: 1px solid $border-strong;
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  box-shadow: $shadow-sm;
+  margin-bottom: 1.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus-within {
+    border-color: $accent;
+    box-shadow: 0 0 0 3px $selection;
+  }
+
+  &__textarea {
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: $text;
+    font-family: var(--apple-text);
+    font-size: 15px;
+    line-height: 1.55;
+    resize: vertical;
+    min-height: 84px;
+    outline: none;
+    padding: 0;
+
+    &::placeholder {
+      color: $text-placeholder;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    padding-top: 0.85rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid $border;
+  }
+
+  &__identity {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem 1rem;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  &__guest-field {
+    flex: 1 1 200px;
+    max-width: 260px;
+  }
+
+  &__name-input {
+    width: 100%;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid $border-strong;
+    background: $surface;
+    color: $text;
+    font-family: var(--apple-text);
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &::placeholder {
+      color: $text-placeholder;
+    }
+
+    &:focus {
+      background: $bg-card;
+      border-color: $accent;
+    }
+  }
+
+  &__anon-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--apple-text);
+    font-size: 13px;
+    font-weight: 500;
+    color: $text-secondary;
+    cursor: pointer;
+    user-select: none;
+
+    input[type='checkbox'] {
+      width: 15px;
+      height: 15px;
+      accent-color: $fill-dark;
+      cursor: pointer;
+    }
+  }
+
+  &__status {
+    font-family: var(--apple-mono);
+    font-size: 11.5px;
+    color: $text-muted;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+
+  &__char-count {
+    font-family: var(--apple-mono);
+    font-size: 11.5px;
+    color: $text-muted;
+  }
+
+  &__submit {
+    font-family: var(--apple-text);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 8px 18px;
+    border-radius: 980px;
+    border: none;
+    background: $fill-dark;
+    color: $on-dark;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+
+    &:hover:not(:disabled) {
+      opacity: 0.88;
+      transform: translateY(-0.5px);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    &:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.comments-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comment-card {
+  background: $bg-card;
+  border: 1px solid $border;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: $shadow-sm;
+
+  &__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 0.55rem;
+  }
+
+  &__author-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  &__avatar {
+    border-radius: 50%;
+    border: 1px solid $border;
+    flex-shrink: 0;
+  }
+
+  &__initial {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: $surface;
+    border: 1px solid $border;
+    color: $text;
+    font-family: var(--apple-mono);
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    &.is-anon {
+      color: $text-muted;
+    }
+  }
+
+  &__author {
+    font-family: var(--apple-text);
+    font-size: 14px;
+    font-weight: 600;
+    color: $text;
+    letter-spacing: -0.01em;
+  }
+
+  &__anon-badge {
+    font-family: var(--apple-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $text-muted;
+    background: $surface;
+    border: 1px solid $border;
+    padding: 1px 8px;
+    border-radius: 980px;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  &__date {
+    font-family: var(--apple-mono);
+    font-size: 12px;
+    color: $text-muted;
+  }
+
+  &__delete {
+    background: transparent;
+    border: none;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-family: var(--apple-text);
+    font-size: 12px;
+    font-weight: 500;
+    color: $danger;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, $danger 10%, transparent);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  &__body {
+    margin: 0;
+    font-family: var(--apple-text);
+    font-size: 15px;
+    line-height: 1.6;
+    color: $text;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

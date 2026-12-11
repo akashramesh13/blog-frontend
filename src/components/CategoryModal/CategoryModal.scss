@@ -60,12 +60,12 @@
         outline: none;
         background: $bg-card;
         border-color: $accent;
-        box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
+        box-shadow: 0 0 0 3px color-mix(in srgb, $accent 15%, transparent);
       }
     }
 
     .error-message {
-      color: #FF3B30;
+      color: $danger;
       font-family: var(--apple-text);
       font-size: 12px;
       margin-top: 0.5rem;
@@ -123,12 +123,12 @@
 }
 
 .submit-button {
-  background-color: $accent;
-  color: #ffffff;
+  background-color: $fill-dark;
+  color: $on-dark;
   border: 1px solid transparent !important;
 
   &:hover {
-    background-color: $accent-secondary;
+    opacity: 0.88;
     transform: scale(1.01);
   }
 }

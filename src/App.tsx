@@ -1,6 +1,5 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { BrowserRouter as Router, Route, Switch, Redirect } from 'react-router-dom';
-import { Analytics } from '@vercel/analytics/react';
 import { Toaster } from 'react-hot-toast';
 import PostEditorPage from './components/PostEditorPage/PostEditorPage';
 import PostViewer from './components/PostViewer/PostViewer';
@@ -17,35 +16,6 @@ import AdminDashboard from './components/AdminDashboard/AdminDashboard';
 import "./App.scss";
 
 const App: React.FC = () => {
-  useEffect(() => {
-    // Global Cursor Tracking for Grid Glow (from akashramesh13.github.io)
-    const handleMouseMove = (e: MouseEvent) => {
-      document.body.style.setProperty('--mouse-x', `${e.clientX}px`);
-      document.body.style.setProperty('--mouse-y', `${e.clientY}px`);
-      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-    };
-
-    // Header Scroll Progress Tracking
-    const handleScroll = () => {
-      const progressBar = document.getElementById('scroll-progress');
-      if (!progressBar) return;
-      const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollTotal > 0) {
-        const scrollPercent = (window.scrollY / scrollTotal) * 100;
-        progressBar.style.width = `${Math.min(100, Math.max(0, scrollPercent))}%`;
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
   return (
     <Router>
       <NavBar />
@@ -69,18 +39,17 @@ const App: React.FC = () => {
         position="bottom-center"
         toastOptions={{
           style: {
-            background: 'var(--color-surface)',
+            background: 'var(--color-bg-card)',
             color: 'var(--color-text)',
-            border: '1px solid var(--color-border)',
+            border: '1px solid var(--color-border-strong)',
             borderRadius: '980px',
             padding: '10px 20px',
             fontSize: '14px',
-            fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif',
-            boxShadow: '0 8px 30px rgba(0, 0, 0, 0.12)',
+            fontFamily: 'var(--apple-text)',
+            boxShadow: 'var(--color-shadow)',
           },
         }}
       />
-      <Analytics />
     </Router>
   );
 };

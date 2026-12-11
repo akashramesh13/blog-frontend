@@ -6,6 +6,9 @@ export type Theme = {
   bgCard: string;
   accent: string;
   accentSecondary: string;
+  fillDark: string;
+  onDark: string;
+  danger: string;
   surface: string;
   surface2: string;
   text: string;
@@ -13,6 +16,7 @@ export type Theme = {
   textMuted: string;
   textPlaceholder: string;
   border: string;
+  borderStrong: string;
   borderHover: string;
   gridColor: string;
   glassBorder: string;
@@ -24,6 +28,8 @@ export type Theme = {
   selection: string;
   selectionText: string;
   hoverOverlay: string;
+  shadow: string;
+  shadowSm: string;
   categoryBg: string;
   categoryHoverBg: string;
   categoryActiveBg: string;

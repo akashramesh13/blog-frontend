@@ -150,12 +150,12 @@
     }
 
     .save-btn {
-      background: $accent;
-      color: #ffffff;
+      background: $fill-dark;
+      color: $on-dark;
       border: 1px solid transparent;
 
       &:hover:not(:disabled) {
-        background: $accent-secondary;
+        opacity: 0.88;
         transform: scale(1.01);
       }
     }

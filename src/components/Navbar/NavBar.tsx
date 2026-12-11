@@ -24,6 +24,7 @@ const NavBar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isProfileDropDownOpen, setIsProfileDropDownOpen] = useState(false);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
+  const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
   const dispatch = useDispatch<AppDispatch>();
   const { userInfo } = useSelector((state: RootState) => state.auth);
   const location = useLocation();
@@ -31,7 +32,9 @@ const NavBar: React.FC = () => {
 
   useAuthCheck();
 
-  const { themeMode, setThemeMode } = useTheme();
+  const { themeMode, resolvedTheme, setThemeMode } = useTheme();
+
+  const LIGHT_NUDGE_KEY = "blog-light-nudge-seen";
 
   const cycleTheme = () => {
     const isSystemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -42,7 +45,28 @@ const NavBar: React.FC = () => {
 
     const currentIndex = themeCycle.indexOf(themeMode);
     const nextIndex = (currentIndex + 1) % themeCycle.length;
-    setThemeMode(themeCycle[nextIndex]);
+    const nextMode = themeCycle[nextIndex];
+    const nextResolved = nextMode === "system" ? (isSystemDark ? "dark" : "light") : nextMode;
+
+    const nudgeSeen = localStorage.getItem(LIGHT_NUDGE_KEY) === "1";
+    if (!nudgeSeen && (resolvedTheme === "dark" || nextResolved === "dark")) {
+      setIsThemeModalOpen(true);
+      return;
+    }
+
+    setThemeMode(nextMode);
+  };
+
+  const handleChooseLightTheme = () => {
+    localStorage.setItem(LIGHT_NUDGE_KEY, "1");
+    setThemeMode("light");
+    setIsThemeModalOpen(false);
+  };
+
+  const handleChooseDarkTheme = () => {
+    localStorage.setItem(LIGHT_NUDGE_KEY, "1");
+    setThemeMode("dark");
+    setIsThemeModalOpen(false);
   };
 
   const themeIcon = () => {
@@ -100,7 +124,6 @@ const NavBar: React.FC = () => {
 
   return (
     <nav className="navbar">
-      <div id="scroll-progress"></div>
       <div className="navbar__left">
         <div className="navbar__brand">
           <Link to="/" onClick={closeNavbar}>
@@ -240,6 +263,16 @@ const NavBar: React.FC = () => {
         message="Are you sure you want to log out?"
         confirmText="Log Out"
         cancelText="Cancel"
+      />
+      <ConfirmModal
+        isOpen={isThemeModalOpen}
+        onClose={() => setIsThemeModalOpen(false)}
+        onConfirm={handleChooseLightTheme}
+        onSecondary={handleChooseDarkTheme}
+        title="Read in Light Theme?"
+        message="Black ink on clean white paper avoids light halation, keeps serif typography crisper, and eases eye strain during long essays. Still prefer dark mode? You can switch anytime."
+        confirmText="Use Light Theme"
+        cancelText="Use Dark Mode"
       />
     </nav>
   );

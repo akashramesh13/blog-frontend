@@ -155,12 +155,12 @@
     }
 
     &.primary {
-      background: $accent;
-      color: #ffffff;
+      background: $fill-dark;
+      color: $on-dark;
       border: 1px solid transparent;
 
       &:hover {
-        background: $accent-secondary;
+        opacity: 0.88;
       }
     }
   }
