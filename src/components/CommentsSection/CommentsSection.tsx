@@ -132,6 +132,12 @@ const CommentsSection: React.FC<CommentsSectionProps> = ({ postId, isApproved })
           maxLength={MAX_COMMENT_LENGTH}
           value={content}
           onChange={(e) => setContent(e.target.value)}
+          onKeyDown={(e) => {
+            if ((e.metaKey || e.ctrlKey) && e.key === "Enter" && content.trim() && !submitting) {
+              e.preventDefault();
+              handleSubmit(e as unknown as React.FormEvent);
+            }
+          }}
           disabled={submitting}
         />
 

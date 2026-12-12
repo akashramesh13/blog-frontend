@@ -129,12 +129,12 @@
     padding: 0 12px;
     border-radius: 9px;
     border: 1px solid $border-strong;
-    background: $surface;
+    background: $bg-card;
     color: $text;
     font-family: var(--apple-text);
     font-size: 13px;
     outline: none;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 
     &::placeholder {
       color: $text-placeholder;
@@ -143,6 +143,7 @@
     &:focus {
       background: $bg-card;
       border-color: $accent;
+      box-shadow: 0 0 0 3px $selection;
     }
   }
 
@@ -160,7 +161,7 @@
     input[type='checkbox'] {
       width: 15px;
       height: 15px;
-      accent-color: $fill-dark;
+      accent-color: $accent;
       cursor: pointer;
     }
   }
@@ -253,8 +254,8 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: $surface;
-    border: 1px solid $border;
+    background: $bg-card;
+    border: 1px solid $border-strong;
     color: $text;
     font-family: var(--apple-mono);
     font-size: 12px;
@@ -283,9 +284,9 @@
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: $text-muted;
-    background: $surface;
-    border: 1px solid $border;
+    color: $accent;
+    background: color-mix(in srgb, $accent 7%, transparent);
+    border: 1px solid color-mix(in srgb, $accent 18%, transparent);
     padding: 1px 8px;
     border-radius: 980px;
   }

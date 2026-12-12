@@ -34,12 +34,12 @@
   gap: 6px;
   padding: 4px 14px;
   border-radius: 980px;
-  background: $surface;
-  border: 1px solid $border;
+  background: color-mix(in srgb, $accent 7%, transparent);
+  border: 1px solid color-mix(in srgb, $accent 20%, transparent);
   font-family: var(--apple-text);
   font-size: 12px;
   font-weight: 500;
-  color: $text-secondary;
+  color: $accent;
   margin-bottom: 14px;
   letter-spacing: -0.01em;
 

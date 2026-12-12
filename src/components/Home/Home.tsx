@@ -141,7 +141,28 @@ const Home: React.FC = () => {
                 placeholder="Search title, description, content, category..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape" && searchQuery) {
+                    setPage(0);
+                    setSearchQuery("");
+                    setDebouncedSearch("");
+                  }
+                }}
               />
+              {searchQuery && (
+                <button
+                  type="button"
+                  className="home__search-clear"
+                  aria-label="Clear search"
+                  onClick={() => {
+                    setPage(0);
+                    setSearchQuery("");
+                    setDebouncedSearch("");
+                  }}
+                >
+                  &times;
+                </button>
+              )}
               <div className="home__sort-container" ref={sortRef}>
                 <button
                   type="button"
