@@ -125,9 +125,9 @@
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: $text-secondary;
-    background: $surface;
-    border: 1px solid $border;
+    color: $accent;
+    background: color-mix(in srgb, $accent 7%, transparent);
+    border: 1px solid color-mix(in srgb, $accent 18%, transparent);
     padding: 3px 11px;
     border-radius: 980px;
     display: inline-block;

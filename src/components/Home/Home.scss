@@ -424,9 +424,9 @@
     font-weight: 500;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: $text-secondary;
-    background: $surface;
-    border: 1px solid $border;
+    color: $accent;
+    background: color-mix(in srgb, $accent 7%, transparent);
+    border: 1px solid color-mix(in srgb, $accent 18%, transparent);
     padding: 2px 9px;
     border-radius: 980px;
   }
