@@ -37,45 +37,6 @@ body.menu-open {
   overflow: hidden;
 }
 
-/* ─── MATERIAL SYSTEM (Apple Translucency & Cards) ─── */
-.glass-low {
-  background: $bg-card;
-  border: 1px solid $border;
-  border-radius: 14px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-}
-
-.glass-medium {
-  background: $bg-card;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid $border;
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-}
-
-.glass-high {
-  background: $header-bg;
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid $border;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
-}
-
-.glass-interactive {
-  position: relative;
-  transition:
-    transform 0.25s var(--smooth-easing),
-    box-shadow 0.25s var(--smooth-easing),
-    border-color 0.25s ease;
-
-  &:hover {
-    transform: translateY(-2px);
-    border-color: $border-hover;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  }
-}
-
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

@@ -21,9 +21,6 @@ export type Theme = {
   border: string;
   borderStrong: string;
   borderHover: string;
-  gridColor: string;
-  glassBorder: string;
-  glassHighlight: string;
   headerBg: string;
   tagBg: string;
   tagBorder: string;

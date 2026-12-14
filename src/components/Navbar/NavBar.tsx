@@ -134,7 +134,8 @@ const NavBar: React.FC = () => {
 
       <div className={`navbar__right ${isOpen ? "active" : ""}`}>
         <button
-          className="theme-toggle glass-medium glass-interactive"
+          type="button"
+          className="theme-toggle"
           onClick={cycleTheme}
           title={`Theme: ${themeMode}`}
           aria-label={`Current theme: ${themeMode}. Click to change.`}
