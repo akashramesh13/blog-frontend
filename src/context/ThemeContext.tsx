@@ -26,14 +26,14 @@ function camelToKebab(str: string): string {
 function applyTheme(theme: Theme): void {
   const root = document.documentElement;
   Object.entries(theme).forEach(([key, value]) => {
-    root.style.setProperty(`--color-${camelToKebab(key)}`, value);
+    root.style.setProperty(`--${camelToKebab(key)}`, value);
   });
 }
 
 function updateFavicon(themeName: "light" | "dark"): void {
-  const accentColor = themeName === "dark" ? "#3B82F6" : "#0071E3";
-  const bgColor = themeName === "dark" ? "#111111" : "#FFFFFF";
-  const textColor = themeName === "dark" ? "#F5F5F7" : "#111111";
+  const accentColor = themeName === "dark" ? "#0A84FF" : "#0071E3";
+  const bgColor = themeName === "dark" ? "#000000" : "#FFFFFF";
+  const textColor = themeName === "dark" ? "#F5F5F7" : "#1D1D1F";
 
   const svg = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
@@ -96,7 +96,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       metaThemeColor.name = "theme-color";
       document.head.appendChild(metaThemeColor);
     }
-    metaThemeColor.content = resolvedTheme === "dark" ? "#0B0B0C" : "#ffffff";
+    metaThemeColor.content = resolvedTheme === "dark" ? "#000000" : "#FFFFFF";
   }, [resolvedTheme]);
 
   const setThemeMode = (mode: ThemeMode) => {

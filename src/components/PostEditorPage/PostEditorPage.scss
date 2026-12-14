@@ -18,7 +18,7 @@
     align-items: center;
 
     label {
-      font-family: var(--apple-text);
+      font-family: var(--font-sans);
       font-size: 14px;
       font-weight: 600;
       color: $text;
@@ -29,7 +29,7 @@
       border: 1px solid $border;
       color: $text;
       cursor: pointer;
-      font-family: var(--apple-text);
+      font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 500;
       padding: 5px 14px;
@@ -49,7 +49,7 @@
   }
 
   select {
-    font-family: var(--apple-text);
+    font-family: var(--font-sans);
     padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid $border;
@@ -66,7 +66,7 @@
   }
 
   .new-category-input {
-    font-family: var(--apple-text);
+    font-family: var(--font-sans);
     padding: 10px 14px;
     border-radius: 10px;
     border: 1px solid $border;
@@ -94,7 +94,7 @@
 
   &__badge {
     display: inline-block;
-    font-family: var(--apple-text);
+    font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.06em;
@@ -112,7 +112,7 @@
   }
 
   h1 {
-    font-family: var(--apple-display);
+    font-family: var(--font-display);
     font-size: 1.75rem;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -121,7 +121,7 @@
   }
 
   p {
-    font-family: var(--apple-text);
+    font-family: var(--font-sans);
     font-size: 15px;
     line-height: 1.55;
     color: $text-secondary;
@@ -138,7 +138,7 @@
   &__btn {
     padding: 9px 20px;
     border-radius: 980px;
-    font-family: var(--apple-text);
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 500;
     text-decoration: none;

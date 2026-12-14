@@ -43,7 +43,7 @@ body {
 
   &__privacy {
     margin: 0;
-    font-family: var(--apple-text);
+    font-family: var(--font-sans);
     font-size: 12.5px;
     font-weight: 500;
     color: $text-secondary;
@@ -54,7 +54,7 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--apple-mono);
+    font-family: var(--font-mono);
     font-size: 11.5px;
     color: $text-muted;
 

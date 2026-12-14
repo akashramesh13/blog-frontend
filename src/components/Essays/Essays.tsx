@@ -62,13 +62,23 @@ const Essays: React.FC = () => {
           totalPages={totalPages}
           onPageChange={handlePageChange}
           disabled={loading}
+          loading={loading}
         />
       )}
 
       {isInitialLoad ? (
         <Loading />
       ) : (
-        <div className="essays-grid" style={{ marginTop: "1.25rem" }}>
+        <div
+          className={`essays-grid ${loading && posts.length > 0 ? "is-paging" : ""}`}
+          style={{ marginTop: "1.25rem" }}
+        >
+          {loading && posts.length > 0 && (
+            <div className="home__paging-overlay" aria-live="polite">
+              <progress aria-label="Loading stories" className="typewriter-pager__spinner typewriter-pager__spinner--lg" />
+              <span>Loading sheet&hellip;</span>
+            </div>
+          )}
           {posts.map((post) => (
             <div key={post.id} className="grid-item-wrapper">
               <Post post={post} handleOnPostClick={handleOnPostClick} />
@@ -84,6 +94,7 @@ const Essays: React.FC = () => {
           totalPages={totalPages}
           onPageChange={handlePageChange}
           disabled={loading}
+          loading={loading}
         />
       )}
     </div>

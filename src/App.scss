@@ -1,12 +1,13 @@
 @use './styles/theme' as *;
 
 :root {
+  color-scheme: light dark;
   --spring-easing: cubic-bezier(0.2, 0.9, 0.22, 1);
   --smooth-easing: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --apple-display: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --apple-text: "Geist", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --apple-font: var(--apple-text);
-  --apple-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Geist Mono", Menlo, Monaco, Consolas, monospace;
+  --font-serif: "Lora", Georgia, serif;
 }
 
 html {
@@ -16,7 +17,7 @@ html {
 
 body {
   margin: 0;
-  font-family: var(--apple-font);
+  font-family: var(--font-sans);
   font-size: 16px;
   background-color: $background;
   color: $text;
@@ -131,7 +132,7 @@ textarea:focus:not(:focus-visible) {
 
 /* GLOBAL BUTTON STYLES (Naazhi Obsidian Pill CTAs) */
 .btn-action {
-  font-family: var(--apple-font);
+  font-family: var(--font-sans);
   background: $fill-dark;
   color: $on-dark;
   border: 1px solid transparent;
@@ -172,7 +173,7 @@ textarea:focus:not(:focus-visible) {
 }
 
 .btn-secondary {
-  font-family: var(--apple-font);
+  font-family: var(--font-sans);
   background: $surface;
   color: $text;
   border: 1px solid $border;
@@ -222,7 +223,7 @@ input,
 textarea,
 select,
 [contenteditable] {
-  font-family: var(--apple-font);
+  font-family: var(--font-sans);
   color: $text;
   caret-color: $accent;
 }

@@ -39,14 +39,14 @@ const App: React.FC = () => {
         position="bottom-center"
         toastOptions={{
           style: {
-            background: 'var(--color-bg-card)',
-            color: 'var(--color-text)',
-            border: '1px solid var(--color-border-strong)',
+            background: 'var(--bg-card)',
+            color: 'var(--text-primary)',
+            border: '1px solid var(--border-strong)',
             borderRadius: '980px',
             padding: '10px 20px',
             fontSize: '14px',
-            fontFamily: 'var(--apple-text)',
-            boxShadow: 'var(--color-shadow)',
+            fontFamily: 'var(--font-sans)',
+            boxShadow: 'var(--shadow)',
           },
         }}
       />

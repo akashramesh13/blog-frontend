@@ -34,7 +34,7 @@
 /* ---------------- TITLE ---------------- */
 
 .delete-modal h2 {
-  font-family: var(--apple-display);
+  font-family: var(--font-display);
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.015em;
@@ -46,7 +46,7 @@
 /* ---------------- TEXT ---------------- */
 
 .delete-modal p {
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 14px;
   color: $text-secondary;
   line-height: 1.45;
@@ -70,7 +70,7 @@
 
   button {
     flex: 1;
-    font-family: var(--apple-text);
+    font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 500;
     cursor: pointer;

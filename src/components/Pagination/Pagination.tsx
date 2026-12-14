@@ -7,6 +7,7 @@ interface PaginationProps {
   onPageChange: (nextPage: number, scrollToTop?: boolean) => void;
   position: "top" | "bottom";
   disabled?: boolean;
+  loading?: boolean;
 }
 
 function getPageNumbers(currentPage: number, totalPages: number): Array<number | "ellipsis"> {
@@ -37,6 +38,7 @@ const Pagination: React.FC<PaginationProps> = ({
   onPageChange,
   position,
   disabled = false,
+  loading = false,
 }) => {
   if (totalPages <= 0) {
     return null;
@@ -49,13 +51,19 @@ const Pagination: React.FC<PaginationProps> = ({
 
   return (
     <nav
-      className={`typewriter-pager typewriter-pager--${position}`}
+      className={`typewriter-pager typewriter-pager--${position}${loading ? " is-loading" : ""}`}
       aria-label={`Pagination (${position})`}
+      aria-busy={loading}
     >
       <div className="typewriter-pager__ledger">
-        <span className="typewriter-pager__carriage" aria-hidden="true" />
+        {loading ? (
+          <progress aria-label="Loading page" className="typewriter-pager__spinner" />
+        ) : (
+          <span className="typewriter-pager__carriage" aria-hidden="true" />
+        )}
         <span className="typewriter-pager__counter">
           SHEET {padPage(currentPage)} / {totalPad}
+          {loading ? " · LOADING" : ""}
         </span>
       </div>
 

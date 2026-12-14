@@ -44,7 +44,7 @@
 /* BRAND */
 
 .navbar__brand a {
-  font-family: var(--apple-display);
+  font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -79,7 +79,7 @@
 
 #add-post,
 .navbar__write-btn {
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
   color: $on-dark !important;
@@ -111,7 +111,7 @@
 }
 
 .navbar__admin-btn {
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
   color: $text !important;
@@ -149,7 +149,7 @@
 }
 
 .navbar__pending-pill {
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 500;
   color: #b25e09 !important;
@@ -227,7 +227,7 @@
 .profile-dropdown a,
 .profile-dropdown button {
   padding: 8px 12px;
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -292,7 +292,7 @@
 
 /* Login / Register / About links */
 .navbar__right > a:not(#add-post):not(.theme-toggle):not(.navbar__admin-btn):not(.navbar__pending-pill) {
-  font-family: var(--apple-text);
+  font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 400;
   letter-spacing: -0.01em;
@@ -386,7 +386,7 @@
 
     /* Links fill width with generous Apple grouped row targets */
     > a:not(#add-post):not(.theme-toggle):not(.navbar__admin-btn):not(.navbar__pending-pill) {
-      font-family: var(--apple-text);
+      font-family: var(--font-sans);
       font-size: 17px;
       font-weight: 500;
       color: $text;
@@ -430,7 +430,7 @@
 
       &::after {
         content: "Appearance";
-        font-family: var(--apple-text);
+        font-family: var(--font-sans);
         font-size: 15px;
         font-weight: 500;
       }

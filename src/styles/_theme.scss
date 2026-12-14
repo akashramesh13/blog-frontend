@@ -1,48 +1,51 @@
-// ─── SASS bridge ───
-// Each $variable wraps a CSS custom property set at runtime by ThemeContext.
+// ─── Shared Apple HIG SASS Bridge ───
+// Unified CSS custom properties set at runtime by ThemeContext.
 
 // Core
-$background:        var(--color-background);
-$bg-gradient:       var(--color-bg-gradient);
-$bg-card:           var(--color-bg-card);
-$accent:            var(--color-accent);
-$accent-secondary:  var(--color-accent-secondary);
-$fill-dark:         var(--color-fill-dark);
-$on-dark:           var(--color-on-dark);
-$danger:            var(--color-danger);
-$surface:           var(--color-surface);
-$surface2:          var(--color-surface2);
-$grid-color:        var(--color-grid-color);
+$background:        var(--bg-canvas);
+$bg-gradient:       var(--bg-gradient);
+$bg-card:           var(--bg-card);
+$accent:            var(--accent);
+$accent-secondary:  var(--accent-hover);
+$accent-subtle:     var(--accent-subtle);
+$fill-dark:         var(--fill-contrast);
+$on-dark:           var(--text-on-contrast);
+$danger:            var(--danger);
+$danger-hover:      var(--danger-hover);
+$success:           var(--success);
+$surface:           var(--bg-surface);
+$surface2:          var(--bg-surface-hover);
+$grid-color:        var(--grid-color);
 
 // Text
-$text:              var(--color-text);
-$text-secondary:    var(--color-text-secondary);
-$text-muted:        var(--color-text-muted);
-$text-placeholder:  var(--color-text-placeholder);
+$text:              var(--text-primary);
+$text-secondary:    var(--text-secondary);
+$text-muted:        var(--text-muted);
+$text-placeholder:  var(--text-placeholder);
 
 // Borders & Glass
-$border:            var(--color-border);
-$border-strong:     var(--color-border-strong);
-$border-hover:      var(--color-border-hover);
-$glass-border:      var(--color-glass-border);
-$glass-highlight:   var(--color-glass-highlight);
-$header-bg:         var(--color-header-bg);
+$border:            var(--border);
+$border-strong:     var(--border-strong);
+$border-hover:      var(--border-hover);
+$glass-border:      var(--glass-border);
+$glass-highlight:   var(--glass-highlight);
+$header-bg:         var(--header-bg);
 
 // Tags
-$tag-bg:            var(--color-tag-bg);
-$tag-border:        var(--color-tag-border);
+$tag-bg:            var(--tag-bg);
+$tag-border:        var(--tag-border);
 
 // Special
-$code-background:   var(--color-code-background);
-$selection:         var(--color-selection);
-$selection-text:    var(--color-selection-text);
-$hover-overlay:     var(--color-hover-overlay);
-$shadow:            var(--color-shadow);
-$shadow-sm:         var(--color-shadow-sm);
+$code-background:   var(--code-bg);
+$selection:         var(--selection);
+$selection-text:    var(--selection-text);
+$hover-overlay:     var(--hover-overlay);
+$shadow:            var(--shadow);
+$shadow-sm:         var(--shadow-sm);
 
 // Categories
-$category-bg:           var(--color-category-bg);
-$category-hover-bg:     var(--color-category-hover-bg);
-$category-active-bg:    var(--color-category-active-bg);
-$category-active-text:  var(--color-category-active-text);
-$category-text:         var(--color-category-text);
+$category-bg:           var(--category-bg);
+$category-hover-bg:     var(--category-hover-bg);
+$category-active-bg:    var(--category-active-bg);
+$category-active-text:  var(--category-active-text);
+$category-text:         var(--category-text);

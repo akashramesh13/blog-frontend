@@ -269,8 +269,8 @@ const NavBar: React.FC = () => {
         onClose={() => setIsThemeModalOpen(false)}
         onConfirm={handleChooseLightTheme}
         onSecondary={handleChooseDarkTheme}
-        title="Read in Light Theme?"
-        message="Black ink on clean white paper avoids light halation, keeps serif typography crisper, and eases eye strain during long essays. Still prefer dark mode? You can switch anytime."
+        title="Use Light Theme?"
+        message="Black ink on pure white paper reduces text halation, keeps typography sharper, and eases eye strain while reading. Still prefer dark mode? You can switch anytime."
         confirmText="Use Light Theme"
         cancelText="Use Dark Mode"
       />

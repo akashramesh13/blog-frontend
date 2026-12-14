@@ -1,17 +1,20 @@
 export type ThemeMode = "light" | "dark" | "system";
 
 export type Theme = {
-  background: string;
+  bgCanvas: string;
   bgGradient: string;
   bgCard: string;
+  bgSurface: string;
+  bgSurfaceHover: string;
   accent: string;
-  accentSecondary: string;
-  fillDark: string;
-  onDark: string;
+  accentHover: string;
+  accentSubtle: string;
+  fillContrast: string;
+  textOnContrast: string;
   danger: string;
-  surface: string;
-  surface2: string;
-  text: string;
+  dangerHover: string;
+  success: string;
+  textPrimary: string;
   textSecondary: string;
   textMuted: string;
   textPlaceholder: string;
@@ -24,7 +27,7 @@ export type Theme = {
   headerBg: string;
   tagBg: string;
   tagBorder: string;
-  codeBackground: string;
+  codeBg: string;
   selection: string;
   selectionText: string;
   hoverOverlay: string;
