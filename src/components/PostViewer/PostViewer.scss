@@ -477,12 +477,14 @@
     /* Headings in Lora Editorial Serif */
     h1,
     h2,
-    h3 {
+    h3,
+    h4 {
       font-family: "Lora", Georgia, serif;
       font-weight: 600;
       line-height: 1.22;
       color: $text;
       letter-spacing: -0.015em;
+      scroll-margin-top: 76px;
     }
 
     h1 {

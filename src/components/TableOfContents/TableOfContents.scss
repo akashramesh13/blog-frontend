@@ -24,6 +24,11 @@
 
 /* item */
 .toc-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
   cursor: pointer;
   padding: 5px 8px;
   font-family: var(--apple-text);

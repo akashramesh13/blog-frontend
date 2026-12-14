@@ -151,17 +151,6 @@ const PostViewer: React.FC = () => {
     }
   }, [post?.content]);
 
-  // ADD IDs FOR TOC SCROLL
-  useEffect(() => {
-    const headings = document.querySelectorAll(
-      ".post-view__body h1, .post-view__body h2, .post-view__body h3",
-    );
-
-    headings.forEach((el, index) => {
-      el.setAttribute("id", `heading-${index}`);
-    });
-  }, [parsedContent]);
-
   const [isLiked, setIsLiked] = useState(post?.isLiked || false);
   const [likesCount, setLikesCount] = useState(post?.likesCount || 0);
   const [isAnimating, setIsAnimating] = useState(false);
